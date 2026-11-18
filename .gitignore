@@ -1,0 +1,13 @@
+# Rust build artifacts
+/target/
+**/target/
+
+# Generated data results & stats
+/results/
+*.csv
+
+# IDE and OS specific files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
