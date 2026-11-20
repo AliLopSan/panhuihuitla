@@ -4,7 +4,7 @@ use std::io::{self, BufWriter, Write};
 use std::path::PathBuf;
 use std::process;
 
-use panhuihuitla_core::algorithm::{AncestralReconstructionRule, MajorityMaxWeightRule};
+use panhuihuitla_core::algorithm::{AncestralReconstructionRule, MajorityUnitaryRule};
 use panhuihuitla_core::io::unimog::{read_unimog_file, AdjacencyGenome};
 use rustc_hash::FxHashMap;
 
@@ -143,7 +143,7 @@ fn main() {
     let g2 = &genomes2[0];
 
     // 2. Run Ancestral Reconstruction Rule (MajorityMaxWeightRule)
-    let rule = MajorityMaxWeightRule;
+    let rule = MajorityUnitaryRule;
     let child_graphs = vec![&g1.graph, &g2.graph];
     let ancestral_graph = rule.reconstruct(&child_graphs);
 

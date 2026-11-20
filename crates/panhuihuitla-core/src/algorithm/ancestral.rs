@@ -48,6 +48,36 @@ impl AncestralReconstructionRule for MajorityMaxWeightRule {
     }
 }
 
+/// Non-weighted (unitary) rule: Adjacency (u, v) must appear in at least 2 children,
+/// and is assigned a constant weight of 1 in the ancestral graph.
+pub struct MajorityUnitaryRule;
+
+impl AncestralReconstructionRule for MajorityUnitaryRule {
+    fn reconstruct(&self, child_graphs: &[&WeightedAdjacencyGraph]) -> WeightedAdjacencyGraph {
+        let mut parent_graph = WeightedAdjacencyGraph::default();
+
+        if child_graphs.is_empty() {
+            return parent_graph;
+        }
+
+        let mut edge_counts: FxHashMap<(u32, u32), usize> = FxHashMap::default();
+
+        for graph in child_graphs {
+            for &edge in graph.keys() {
+                *edge_counts.entry(edge).or_insert(0) += 1;
+            }
+        }
+
+        for (edge, count) in edge_counts {
+            if count >= 2 {
+                parent_graph.insert(edge, 1);
+            }
+        }
+
+        parent_graph
+    }
+}
+
 pub fn run_ancestral_reconstruction(
     tree: &Tree,
     rule: &impl AncestralReconstructionRule,
@@ -57,11 +87,9 @@ pub fn run_ancestral_reconstruction(
         let mut borrow = node_rc.borrow_mut();
 
         if borrow.is_leaf() {
-            // Leaf nodes already have their graphs populated from UNIMOG parsing
             continue;
         }
 
-        // Gather child graphs
         let child_graphs: Vec<WeightedAdjacencyGraph> = borrow
             .children
             .iter()
@@ -70,7 +98,6 @@ pub fn run_ancestral_reconstruction(
 
         let child_refs: Vec<&WeightedAdjacencyGraph> = child_graphs.iter().collect();
 
-        // Compute ancestral graph using the pluggable rule
         borrow.graph = rule.reconstruct(&child_refs);
     }
 }
@@ -134,5 +161,60 @@ mod tests {
 
         // Should be empty because count < 2
         assert!(parent_graph.is_empty());
+    }
+
+    fn sample_children() -> (
+    WeightedAdjacencyGraph,
+    WeightedAdjacencyGraph,
+    WeightedAdjacencyGraph,
+    ) {
+        // Child 1: (1, 2) w=5, (2, 3) w=2
+        let mut g1 = WeightedAdjacencyGraph::default();
+        g1.insert((1, 2), 5);
+        g1.insert((2, 3), 2);
+
+        // Child 2: (1, 2) w=8, (3, 4) w=4, (9, 10) w=7 (only in g2)
+        let mut g2 = WeightedAdjacencyGraph::default();
+        g2.insert((1, 2), 8);
+        g2.insert((3, 4), 4);
+        g2.insert((9, 10), 7);
+
+        // Child 3: (2, 3) w=1, (3, 4) w=3
+        let mut g3 = WeightedAdjacencyGraph::default();
+        g3.insert((2, 3), 1);
+        g3.insert((3, 4), 3);
+
+        (g1, g2, g3)
+    }
+
+    #[test]
+    fn test_ancestor_weight_rule() {
+        let (g1, g2, g3) = sample_children();
+        let child_graphs = vec![&g1, &g2, &g3];
+
+        let ancestor_weight = MajorityMaxWeightRule.reconstruct(&child_graphs);
+
+        assert_eq!(ancestor_weight.get(&(1, 2)), Some(&8));
+        assert_eq!(ancestor_weight.get(&(2, 3)), Some(&2));
+        assert_eq!(ancestor_weight.get(&(3, 4)), Some(&4));
+        assert_eq!(ancestor_weight.get(&(9, 10)), None);
+        assert_eq!(ancestor_weight.len(), 3);
+    }
+
+    #[test]
+    fn test_ancestor_unitary_rule() {
+        let (g1, g2, g3) = sample_children();
+        let child_graphs = vec![&g1, &g2, &g3];
+
+        let ancestor_unitary = MajorityUnitaryRule.reconstruct(&child_graphs);
+
+        // Edges appearing in >= 2 children get weight 1
+        assert_eq!(ancestor_unitary.get(&(1, 2)), Some(&1));
+        assert_eq!(ancestor_unitary.get(&(2, 3)), Some(&1));
+        assert_eq!(ancestor_unitary.get(&(3, 4)), Some(&1));
+
+        // Edge appearing in only 1 child is excluded
+        assert_eq!(ancestor_unitary.get(&(9, 10)), None);
+        assert_eq!(ancestor_unitary.len(), 3);
     }
 }
