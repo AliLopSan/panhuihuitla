@@ -3,5 +3,6 @@ pub mod io;
 pub mod model;
 pub mod tree;
 pub mod algorithm;
+pub mod tools;
 
 pub use model::{Genome, GenomeNode, NodeId, Path};
