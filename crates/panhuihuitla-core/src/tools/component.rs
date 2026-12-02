@@ -14,7 +14,7 @@ pub struct TopologicalExplorer {
     pub degrees: FxHashMap<u32, usize>,
 }
 impl TopologicalExplorer {
-    ///Initilize explorer with a pre-constructed adjacency list.
+    ///Initialize explorer with a pre-constructed adjacency list.
 
     pub fn new(adj_list: FxHashMap<u32, Vec<(u32, usize)>>, directed: bool) -> Self {
         let mut degrees = FxHashMap::default();
