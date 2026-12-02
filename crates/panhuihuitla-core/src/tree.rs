@@ -12,14 +12,17 @@ pub struct TreeNode {
 }
 
 impl TreeNode {
-    pub fn new() -> Rc<RefCell<Self>> {
+    pub fn new(label: Option<String>) -> Rc<RefCell<Self>> {
         Rc::new(RefCell::new(Self {
-            label: None,
+            label,
             dist: None,
             parent: None,
             children: Vec::new(),
             graph: WeightedAdjacencyGraph::default(),
         }))
+    }
+    pub fn with_label(label: impl Into<String>) -> Rc<RefCell<Self>> {
+        Self::new(Some(label.into()))
     }
 
     pub fn is_leaf(&self) -> bool {
@@ -108,7 +111,7 @@ impl Tree {
 
     fn _parse_newick_to_root(newick: &str) -> Result<Rc<RefCell<TreeNode>>, String> {
         let cleaned = newick.trim().trim_end_matches(';').trim();
-        let root = TreeNode::new();
+        let root = TreeNode::new(None);
         Self::_parse_subtree(&root, cleaned)?;
 
         // If the Newick string was wrapped in parentheses or single node format, unwrap the dummy container
@@ -128,7 +131,7 @@ impl Tree {
         let children_strs = Self::_split_children(subtree_str)?;
 
         for child_str in children_strs {
-            let child_node = TreeNode::new();
+            let child_node = TreeNode::new(None);
 
             child_node.borrow_mut().parent = Some(Rc::downgrade(subroot));
             subroot.borrow_mut().children.push(Rc::clone(&child_node));
