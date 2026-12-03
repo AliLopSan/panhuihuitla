@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use std::process;
 use std::time::Instant;
 
-use panhuihuitla_core::io::unimog::{read_unimog_file, AdjacencyGenome};
+use panhuihuitla_core::io::unimog::reader::{read_unimog_file, AdjacencyGenome};
 use panhuihuitla_core::tools::component::TopologicalExplorer;
 use rustc_hash::FxHashMap;
 
