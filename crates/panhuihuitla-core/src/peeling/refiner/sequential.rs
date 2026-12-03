@@ -61,17 +61,43 @@ pub fn build_sorted_residuals(
 
     sorted_residuals
 }
+fn is_head_or_tail(genome: &Genome, gene: u32) -> bool {
+    genome.heads.contains(&gene) || genome.tails.contains(&gene)
+}
+
+fn can_safely_add_edge(genome: &Genome, u: u32, v: u32) -> bool {
+    if u == v {
+        return false;
+    }
+
+    let has_u = genome.gene_set.contains(&u);
+    let has_v = genome.gene_set.contains(&v);
+
+    // Neither gene is in this genome: safe to add as a new adjacency/path.
+    if !has_u && !has_v {
+        return true;
+    }
+
+    if has_u && has_v{
+        return false;
+    }
+
+    // For whichever gene(s) already exist in the genome, each must be a head or tail.
+    let u_ok = !has_u || is_head_or_tail(genome, u);
+    let v_ok = !has_v || is_head_or_tail(genome, v);
+
+    u_ok && v_ok
+}
 
 fn find_slack(
     pangenome: &Pangenome,
     edge: (u32, u32),
 ) -> Vec<usize> {
     let mut slack = Vec::new();
+    let (u, v) = edge;
 
     for (index, genome) in pangenome.genomes().iter().enumerate() {
-        let mut candidate = genome.clone();
-
-        if candidate.add_edge(edge.0, edge.1) {
+        if can_safely_add_edge(genome, u, v) {
             slack.push(index);
         }
     }
@@ -118,9 +144,12 @@ pub fn refine(
                 let mut candidate = pangenome.genomes()[index].clone();
 
                 if !candidate.add_edge(edge.0, edge.1) {
+                    println!("Genome {} with \n\tHEADS:{:?}, \n\tTAILS{:?}",
+                             candidate.genome_id,
+                             candidate.heads, candidate.tails);
                     return Err(format!(
-                        "Genome {} was selected as compatible but rejected edge {:?}",
-                        candidate.genome_id, edge
+                        "Genome {} was selected as compatible but rejected edge {:?} \n {:?}",
+                        candidate.genome_id, edge, candidate.print_paths()
                     ));
                 }
 

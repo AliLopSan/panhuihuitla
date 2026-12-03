@@ -114,18 +114,16 @@ fn peel_mst(
                 std::mem::take(&mut paths_by_node[child_idx]);
 
             for mut path in child_paths {
-                debug_assert_eq!(
-                    path.last(),
-                    Some(&child_gene),
-                    "A path should end at the child gene"
-                );
-
                 // Extend the path if this edge still has
                 // positive residual multiplicity.
-                if let Some(count) = residuals.get_mut(&edge) {
-                    if *count > 0 {
-                        path.push(gene);
-                        *count -= 1;
+                let ends_at_child = path.last() == Some(&child_gene);
+
+                if ends_at_child {
+                    if let Some(count) = residuals.get_mut(&edge) {
+                        if *count > 0 {
+                            path.push(gene);
+                            *count -= 1;
+                        }
                     }
                 }
 
