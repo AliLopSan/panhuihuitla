@@ -7,6 +7,6 @@
 //! 1. Add residual edges to suitable existing genomes.
 //! 2. Create new genomes when no existing genome can accommodate them.
 
-mod sequential;
+pub mod sequential;
 
 pub struct PangenomeRefiner;

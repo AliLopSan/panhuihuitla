@@ -1,6 +1,7 @@
 pub mod mst;
 pub mod peeler;
 pub mod refiner;
+pub mod pipeline;
 
 pub use mst::prim::MstAssignment;
 pub use mst::tree::{Mst, MstNode};
