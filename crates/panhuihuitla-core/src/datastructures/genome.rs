@@ -344,22 +344,21 @@ impl Genome {
         let tail_val = self.nodes[path.tail.0 as usize].gene_value;
         let new_val = self.nodes[new_id.0 as usize].gene_value;
 
-        if existing_id == path.tail && u_id == path.tail {
+        if existing_id == path.tail {
             self.tails.remove(&tail_val);
-            path.append(&mut self.nodes, new_id);
             self.tails.insert(new_val);
+            path.append(&mut self.nodes, new_id);
             debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge");
             return true;
         }
 
-        if existing_id == path.head && v_id == path.head {
+        if existing_id == path.head {
             self.heads.remove(&head_val);
-            path.prepend(&mut self.nodes, new_id);
             self.heads.insert(new_val);
+            path.prepend(&mut self.nodes, new_id);
             debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge");
             return true;
         }
-
         false
     }
 
