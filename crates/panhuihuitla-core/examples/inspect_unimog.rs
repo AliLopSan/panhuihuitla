@@ -3,7 +3,7 @@ use std::path::PathBuf;
 use std::process;
 use std::time::Instant;
 
-use panhuihuitla_core::io::unimog::read_unimog_file;
+use panhuihuitla_core::io::unimog::reader::read_unimog_file;
 use rustc_hash::FxHashMap;
 
 fn main() {

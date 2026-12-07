@@ -5,13 +5,15 @@ use std::path::{Path, PathBuf};
 use std::process;
 use std::time::Instant;
 
-use panhuihuitla_core::io::unimog::{read_unimog_file, AdjacencyGenome};
+use panhuihuitla_core::io::unimog::reader::{read_unimog_file, AdjacencyGenome};
+use panhuihuitla_core::tools::component::TopologicalExplorer;
 use rustc_hash::FxHashMap;
 
 struct GenomeStats {
     genome: String,
     nodes: usize,
     edges: usize,
+    components: usize,
     sum: u64,
     min_degree: usize,
     max_degree: usize,
@@ -19,6 +21,24 @@ struct GenomeStats {
     min_weight: u32,
     max_weight: u32,
     avg_weight: f64,
+}
+
+/// Builds an undirected adjacency list from `ag.graph` so `TopologicalExplorer`
+/// can find connected components.
+fn build_undirected_adj_list(ag: &AdjacencyGenome) -> FxHashMap<u32, Vec<(u32, usize)>> {
+    let mut adj: FxHashMap<u32, Vec<(u32, usize)>> = FxHashMap::default();
+
+    for (&(u, v), &w) in &ag.graph {
+        let weight_usize = w as usize;
+
+        let u_neighbors = adj.entry(u).or_insert_with(Vec::new);
+        u_neighbors.push((v, weight_usize));
+
+        let v_neighbors = adj.entry(v).or_insert_with(Vec::new);
+        v_neighbors.push((u, weight_usize));
+    }
+
+    adj
 }
 
 fn compute_stats(ag: &AdjacencyGenome) -> GenomeStats {
@@ -70,10 +90,16 @@ fn compute_stats(ag: &AdjacencyGenome) -> GenomeStats {
         (min_d, max_d, deg_sum as f64 / nodes as f64)
     };
 
+    let adj_list = build_undirected_adj_list(ag);
+    let explorer = TopologicalExplorer::new(adj_list, false);
+    let found_components = explorer.extract_components();
+    let components = found_components.len();
+
     GenomeStats {
         genome: ag.genome_id.clone(),
         nodes,
         edges,
+        components,
         sum,
         min_degree: min_deg,
         max_degree: max_deg,
@@ -114,15 +140,14 @@ fn main() {
 
     let input_dir = match args.next() {
         Some(dir) => PathBuf::from(dir),
-        None => PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/genomes"),
+        None => PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/genomes/genomes_tree3/"),
     };
 
     let output_csv = match args.next() {
         Some(out) => PathBuf::from(out),
-        None => PathBuf::from("results/unimog_stats.csv"),
+        None => PathBuf::from("results/unimog_stats_tree_3.csv"),
     };
 
-    // Ensure results/ (or custom output directory) exists automatically
     if let Some(parent) = output_csv.parent() {
         if !parent.as_os_str().is_empty() {
             let _ = fs::create_dir_all(parent);
@@ -153,7 +178,7 @@ fn main() {
 
     writeln!(
         writer,
-        "genome,nodes,edges,sum,min degree,max degree,average degree,min weight,max weight,average weight"
+        "genome,nodes,edges,components,sum,min degree,max degree,average degree,min weight,max weight,average weight"
     )
         .expect("Failed to write CSV header");
 
@@ -167,10 +192,11 @@ fn main() {
                     let s = compute_stats(ag);
                     writeln!(
                         writer,
-                        "{},{},{},{},{},{},{:.4},{},{},{:.4}",
+                        "{},{},{},{},{},{},{},{:.4},{},{},{:.4}",
                         escape_csv(&s.genome),
                         s.nodes,
                         s.edges,
+                        s.components,
                         s.sum,
                         s.min_degree,
                         s.max_degree,
