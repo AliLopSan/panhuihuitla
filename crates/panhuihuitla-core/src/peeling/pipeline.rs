@@ -30,7 +30,7 @@ pub fn run_mst_inference(
     initial_pangenome.check_integrity()?;
 
     // Phase 2: Refine the initial pangenome using residual adjacencies.
-    println!("\t PHASE 2: Initial Pangenome refinment.");
+    println!("\t PHASE 2: Initial Pangenome refinement.");
     let refined_pangenome = refine(
         source,
         &initial_pangenome,
