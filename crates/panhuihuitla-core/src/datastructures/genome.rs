@@ -310,6 +310,10 @@ impl Genome {
         }
 
     }
+    fn is_single_edge_path(&self, path: &Path) -> bool {
+        path.len(&self.nodes) == 2
+    }
+
     /// Helper to get a Path handle from any node by walking its boundaries
     pub fn get_path_from_node(&self, node_id: NodeId) -> Path {
         let mut head = node_id;
@@ -332,7 +336,7 @@ impl Genome {
 
         self.heads.insert(u_val);
         self.tails.insert(v_val);
-        debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge");
+        debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge (both new u = {}, v={})",u_val,v_val);
         true
     }
 
@@ -348,7 +352,7 @@ impl Genome {
             self.tails.remove(&tail_val);
             self.tails.insert(new_val);
             path.append(&mut self.nodes, new_id);
-            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge");
+            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge (single new = {})", new_val);
             return true;
         }
 
@@ -356,9 +360,59 @@ impl Genome {
             self.heads.remove(&head_val);
             self.heads.insert(new_val);
             path.prepend(&mut self.nodes, new_id);
-            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge");
+            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge (single new)");
             return true;
         }
+        false
+    }
+    fn handle_single_edge_merge(
+        &mut self,
+        u_id: NodeId,
+        v_id: NodeId,
+        u_path: Path,
+        v_path: Path,
+    ) -> bool {
+        let u_is_head = u_id == u_path.head;
+        let u_is_tail = u_id == u_path.tail;
+        let v_is_head = v_id == v_path.head;
+        let v_is_tail = v_id == v_path.tail;
+
+        let u_head_val = self.nodes[u_path.head.0 as usize].gene_value;
+        let u_tail_val = self.nodes[u_path.tail.0 as usize].gene_value;
+        let v_head_val = self.nodes[v_path.head.0 as usize].gene_value;
+        let v_tail_val = self.nodes[v_path.tail.0 as usize].gene_value;
+
+        // u_tail -> v_head
+        if u_is_tail && v_is_head {
+            self.tails.remove(&u_tail_val);
+            self.heads.remove(&v_head_val);
+            u_path.extend(&mut self.nodes, v_path);
+            return true;
+        }
+
+        // v_tail -> u_head
+        if v_is_tail && u_is_head {
+            self.tails.remove(&v_tail_val);
+            self.heads.remove(&u_head_val);
+            v_path.extend(&mut self.nodes, u_path);
+            return true;
+        }
+
+        // Both tails: reverse the 2-node path if it is shorter or equal, then attach
+        if u_is_tail && v_is_tail {
+            if self.is_single_edge_path(&u_path) && u_path.len(&self.nodes) <= v_path.len(&self.nodes) {
+                self.heads.remove(&u_head_val);
+                self.tails.remove(&u_tail_val);
+                self.tails.remove(&v_tail_val);
+
+                let rev_u = u_path.reverse(&mut self.nodes);
+                let new_tail_val = self.nodes[rev_u.tail.0 as usize].gene_value;
+                v_path.extend(&mut self.nodes, rev_u);
+                self.tails.insert(new_tail_val);
+                return true;
+            }
+        }
+
         false
     }
 
@@ -369,6 +423,16 @@ impl Genome {
         if u_path.head == v_path.head {
             return false; // Cycle prevention check
         }
+
+        let is_u_path_edge = self.is_single_edge_path(&u_path);
+        let is_v_path_edge = self.is_single_edge_path(&v_path);
+
+        if is_u_path_edge && is_v_path_edge {
+            self.handle_single_edge_merge(u_id, v_id, u_path, v_path);
+            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge (path single edge)");
+            return true;
+        }
+
         let u_len = u_path.len(&self.nodes);
         let v_len = v_path.len(&self.nodes);
         let u_head_val = self.nodes[u_path.head.0 as usize].gene_value;
@@ -385,7 +449,7 @@ impl Genome {
             self.tails.remove(&u_tail_val);
             self.heads.remove(&v_head_val);
             u_path.extend(&mut self.nodes, v_path);
-            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge");
+            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge (path merge A)");
             return true;
         }
 
@@ -394,7 +458,7 @@ impl Genome {
             self.tails.remove(&v_tail_val);
             self.heads.remove(&u_head_val);
             v_path.extend(&mut self.nodes, u_path);
-            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge");
+            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge (path merge B)");
             return true;
         }
 
@@ -404,19 +468,25 @@ impl Genome {
             self.tails.remove(&v_tail_val);
 
             if u_len <= v_len {
-                self.heads.remove(&u_head_val);
                 let rev_u = u_path.reverse(&mut self.nodes);
-                let new_tail_val = self.nodes[rev_u.tail.0 as usize].gene_value;
-                v_path.extend(&mut self.nodes, rev_u);
+                let merged = v_path.extend(&mut self.nodes, rev_u);
+                let new_tail_val = self.nodes[merged.tail.0 as usize].gene_value;
                 self.tails.insert(new_tail_val);
+                self.heads.remove(&u_head_val);
             } else {
-                self.heads.remove(&v_head_val);
                 let rev_v = v_path.reverse(&mut self.nodes);
-                let new_tail_val = self.nodes[rev_v.tail.0 as usize].gene_value;
-                u_path.extend(&mut self.nodes, rev_v);
-                self.heads.insert(new_tail_val);
+                let merged = u_path.extend(&mut self.nodes, rev_v);
+                let new_tail_val = self.nodes[merged.tail.0 as usize].gene_value;
+                self.tails.insert(new_tail_val);
+                self.heads.remove(&v_head_val);
             }
-            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge");
+
+            debug_assert!(
+                self.check_integrity().is_ok(),
+                "Genome invariant violated after add_edge ({},{}) (path merge C)",
+                u_tail_val,
+                v_tail_val
+            );
             return true;
         }
 
@@ -425,7 +495,7 @@ impl Genome {
             self.heads.remove(&v_head_val);
             self.tails.remove(&u_tail_val);
             u_path.extend(&mut self.nodes, v_path);
-            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge");
+            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge (path merge)");
             return true;
         }
 
