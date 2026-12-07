@@ -1,0 +1,44 @@
+[project]
+name = "panhuihuitla"
+version = "0.1.0"
+description = "Python analysis and visualization tools for the Panhuihuitla pangenome inference software."
+readme = "README.md"
+authors = [
+    { name = "Alitzel Lopez Sanchez", email = "alopezsa@uottawa.ca" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/panhuihuitla"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E","W", "F", "I","N", "D"]
+ignore =[
+    "D100",
+    "D104",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+force-single-line = true
