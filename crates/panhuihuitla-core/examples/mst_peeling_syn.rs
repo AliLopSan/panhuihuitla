@@ -1,10 +1,11 @@
-use std::env;
+use std::{env, fs};
 use std::path::PathBuf;
 use std::process;
 use std::time::Instant;
 
 use panhuihuitla_core::datastructures::genome::WeightedAdjacencyGraph;
 use panhuihuitla_core::io::unimog::reader::{read_unimog_file, AdjacencyGenome};
+use panhuihuitla_core::io::unimog::writer::write_unimog_file;
 use panhuihuitla_core::peeling::pipeline::run_mst_inference;
 use panhuihuitla_core::tools::id_pool::GlobalIDPool;
 
@@ -21,19 +22,31 @@ pub fn combine_genomes_to_graph(genomes: &[AdjacencyGenome]) -> WeightedAdjacenc
 }
 
 fn main() -> Result<(), String> {
-    let path = match env::args().nth(1) {
-        Some(arg) => PathBuf::from(arg),
-        None => PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../data/synthetic/ground_truth.unimog"),
+    let mut args = env::args().skip(1);
+
+    let input_dir = match args.next() {
+        Some(dir) => PathBuf::from(dir),
+        None => PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/genomes/aristolochia.unimog"),
     };
 
-    println!("Parsing UNIMOG file: {}", path.display());
+    let output_uni = match args.next() {
+        Some(out) => PathBuf::from(out),
+        None => PathBuf::from("results/inference/test/aristolochia_peeled.unimog"),
+    };
+
+    if let Some(parent) = output_uni.parent() {
+        if !parent.as_os_str().is_empty() {
+            let _ = fs::create_dir_all(parent);
+        }
+    }
+
+    println!("Parsing UNIMOG file: {}", input_dir.display());
     let start = Instant::now();
 
-    let genomes = match read_unimog_file(&path) {
+    let genomes = match read_unimog_file(&input_dir) {
         Ok(g) => g,
         Err(err) => {
-            eprintln!("Error parsing {}: {err}", path.display());
+            eprintln!("Error parsing {}: {err}", input_dir.display());
             process::exit(1);
         }
     };
@@ -52,12 +65,14 @@ fn main() -> Result<(), String> {
 
     let mut id_pool = GlobalIDPool::new(0);
     println!("\t Running MST inference...");
-    let pangenome = run_mst_inference(&combined_graph, "pang", &mut id_pool)?;
+    let pangenome = run_mst_inference(&combined_graph, "inf", &mut id_pool)?;
     println!(
         "Pangenome '{}' has {} genome(s).",
         pangenome.id(),
         pangenome.len()
     );
+
+    write_unimog_file(output_uni,&pangenome);
 
     Ok(())
 }
