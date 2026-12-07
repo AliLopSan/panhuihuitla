@@ -1,13 +1,98 @@
-# Rust build artifacts
+# ==================================================
+# Python
+# ==================================================
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python packaging and distribution
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Type checking
+.mypy_cache/
+.pyright/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary and backup files
+*.py~
+*.pyc~
+*~
+
+# ==================================================
+# Rust
+# ==================================================
+
+# Cargo build artifacts
 /target/
 **/target/
 
-# Generated data results & stats
-/results/
-*.csv
+# Rust temporary files
+*.rs.bk
 
-# IDE and OS specific files
+# ==================================================
+# Generated data and results
+# ==================================================
+
+# Inference results
+/results/
+
+# Processed data (keep raw and synthetic datasets)
+data/processed/
+
+# ==================================================
+# IDEs and editors
+# ==================================================
+
+# JetBrains IDEs (PyCharm, RustRover, IntelliJ)
 .idea/
+
+# VS Code
 .vscode/
-.DS_Store
+
+# ==================================================
+# Operating system files
+# ==================================================
+
+# Windows
 Thumbs.db
+Desktop.ini
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+# ==================================================
+# Temporary files
+# ==================================================
+
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
