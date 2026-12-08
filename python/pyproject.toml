@@ -7,7 +7,11 @@ authors = [
     { name = "Alitzel Lopez Sanchez", email = "alopezsa@uottawa.ca" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "seaborn>=0.13.2",
+]
 
 [dependency-groups]
 dev = [
