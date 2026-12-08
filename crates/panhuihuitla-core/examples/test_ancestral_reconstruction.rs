@@ -125,11 +125,11 @@ fn main() {
     println!("  -> Genome 2 Source: {}", path2.display());
 
     // 1. Read Genomes
-    let genomes1 = read_unimog_file(&path1).unwrap_or_else(|err| {
+    let genomes1 = read_unimog_file(&path1,2).unwrap_or_else(|err| {
         eprintln!("Error reading {}: {err}", path1.display());
         process::exit(1);
     });
-    let genomes2 = read_unimog_file(&path2).unwrap_or_else(|err| {
+    let genomes2 = read_unimog_file(&path2,2).unwrap_or_else(|err| {
         eprintln!("Error reading {}: {err}", path2.display());
         process::exit(1);
     });
