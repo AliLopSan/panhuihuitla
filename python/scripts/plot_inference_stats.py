@@ -2,9 +2,7 @@
 
 import matplotlib.pyplot as plt
 
-from panhuihuitla.visualization.inference_stats import (
-    InferenceStatsVisualizer,
-)
+from panhuihuitla.visualization.inference_stats import InferenceStatsVisualizer
 
 visualizer = InferenceStatsVisualizer()
 
