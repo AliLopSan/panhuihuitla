@@ -53,23 +53,19 @@ class InferenceStatsVisualizer(BaseVisualizer):
         else:
             df = pd.read_csv(data)
 
-        missing_columns = (
-            InferenceStatsVisualizer.REQUIRED_COLUMNS - set(df.columns)
-        )
+        missing_columns = InferenceStatsVisualizer.REQUIRED_COLUMNS - set(df.columns)
 
         if missing_columns:
-            raise ValueError(
-                f"Missing required columns: {sorted(missing_columns)}"
-            )
+            raise ValueError(f"Missing required columns: {sorted(missing_columns)}")
 
         return df
 
     def plot_statistic(
-            self,
-            data: pd.DataFrame | str | Path,
-            column: str,
-            title: str,
-            figsize: tuple[int, int] = (18, 16),
+        self,
+        data: pd.DataFrame | str | Path,
+        column: str,
+        title: str,
+        figsize: tuple[int, int] = (18, 16),
     ) -> tuple[plt.Figure, plt.Axes]:
         """Create a horizontal barplot of an inference statistic.
 
@@ -83,10 +79,7 @@ class InferenceStatsVisualizer(BaseVisualizer):
             The Matplotlib figure and axes.
         """
         if column not in self.COLORS:
-            raise ValueError(
-                f"Unsupported statistic: {column}. "
-                f"Choose from {list(self.COLORS)}."
-            )
+            raise ValueError(f"Unsupported statistic: {column}. Choose from {list(self.COLORS)}.")
 
         df = self._load_data(data)
 

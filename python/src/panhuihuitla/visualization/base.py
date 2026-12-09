@@ -1,6 +1,5 @@
 """Shared configuration for Panhuihuitla visualizations."""
 
-import matplotlib.pyplot as plt
 import seaborn as sns
 
 
