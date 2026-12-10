@@ -1,5 +1,6 @@
 """Analysis utilities for inferred pangenomes and genomes."""
-from .unimog import PangenomeStatistics, analyze_pangenome
+from .unimog import PangenomeStatistics
+from .unimog import analyze_pangenome
 
 __all__ = [
     "PangenomeStatistics",

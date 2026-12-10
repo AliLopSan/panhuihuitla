@@ -1,10 +1,8 @@
 
 import pytest
 
-from panhuihuitla.io import (
-    UnimogFormatError,
-    read_unimog_file,
-)
+from panhuihuitla.io import UnimogFormatError
+from panhuihuitla.io import read_unimog_file
 
 
 def test_read_unimog_file(tmp_path):
@@ -37,6 +35,7 @@ def test_read_unimog_file(tmp_path):
 
 
 def test_read_unimog_file_with_underscores_in_organism_name(tmp_path):
+    """Are we able to find otro fulano?."""
     content = """>otro_fulano_window_3_0
 1 2 3 | 4 5
 """
@@ -51,6 +50,7 @@ def test_read_unimog_file_with_underscores_in_organism_name(tmp_path):
 
 
 def test_read_unimog_file_rejects_invalid_header(tmp_path):
+    """What happens when the header is not right?."""
     content = """>invalid_header
 1 2 3
 """
@@ -63,6 +63,7 @@ def test_read_unimog_file_rejects_invalid_header(tmp_path):
 
 
 def test_read_unimog_file_rejects_empty_path(tmp_path):
+    """What happens if there is an empty path?."""
     content = """>organism_window_2_0
 1 2 || 3 4
 """
@@ -75,6 +76,7 @@ def test_read_unimog_file_rejects_empty_path(tmp_path):
 
 
 def test_read_unimog_file_rejects_content_before_header(tmp_path):
+    """What happens if there is no header?."""
     content = """1 2 3
 >organism_window_2_0
 4 5
@@ -88,6 +90,7 @@ def test_read_unimog_file_rejects_content_before_header(tmp_path):
 
 
 def test_read_unimog_file_rejects_inconsistent_organisms(tmp_path):
+    """What happens if there are inconsistent organisms?."""
     content = """>organism_a_window_2_0
 1 2 3
 >organism_b_window_2_1

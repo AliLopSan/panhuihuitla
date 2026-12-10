@@ -3,8 +3,10 @@ from dataclasses import dataclass
 
 from panhuihuitla.io.models import UnimogPangenome
 
+
 @dataclass
 class PangenomeStatistics:
+    """A dataclass for pangenome basic statistics."""
     number_of_genomes: int
     pangenome_size: int
     core_genome_size: int
@@ -17,7 +19,6 @@ def analyze_pangenome(
     pangenome: UnimogPangenome,
 ) -> PangenomeStatistics:
     """Calculate basic statistics for a pangenome."""
-
     if not pangenome.genomes:
         raise ValueError(
             "Cannot analyze a pangenome without constituent genomes."

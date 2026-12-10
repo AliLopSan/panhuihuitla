@@ -2,8 +2,8 @@
 import re
 from pathlib import Path
 
-from .models import UnimogGenome, UnimogPangenome
-
+from .models import UnimogGenome
+from .models import UnimogPangenome
 
 _HEADER_PATTERN = re.compile(
     r"^(?P<organism>.+)_window_(?P<window_size>\d+)_(?P<genome_index>\d+)$"

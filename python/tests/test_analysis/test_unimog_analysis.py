@@ -1,13 +1,13 @@
 
 import pytest
 
-from panhuihuitla.io import UnimogGenome, UnimogPangenome
 from panhuihuitla.analysis import analyze_pangenome
+from panhuihuitla.io import UnimogGenome
+from panhuihuitla.io import UnimogPangenome
 
 
 def test_analyze_pangenome():
     """Calculate pangenome statistics from constituent genomes."""
-
     pangenome = UnimogPangenome(
         name="test_organism",
         window_size=2,
@@ -45,7 +45,6 @@ def test_analyze_pangenome():
 
 def test_analyze_pangenome_with_empty_core():
     """A pangenome can have no genes shared by every genome."""
-
     pangenome = UnimogPangenome(
         name="test_organism",
         window_size=2,
@@ -69,6 +68,7 @@ def test_analyze_pangenome_with_empty_core():
 
 
 def test_analyze_pangenome_rejects_empty_pangenome():
+    """The name says it all."""
     pangenome = UnimogPangenome(
         name="empty_organism",
         window_size=2,
