@@ -20,17 +20,9 @@ pub fn run_mst_inference(
 
     let initial_pangenome = assignment.pangenome;
 
-    println!("\t Initial pangenome built succesfully ...");
-    println!(
-        "\t Initial Pangenome '{}' has {} genome(s).",
-        initial_pangenome.id(),
-        initial_pangenome.len()
-    );
-
     initial_pangenome.check_integrity()?;
 
     // Phase 2: Refine the initial pangenome using residual adjacencies.
-    println!("\t PHASE 2: Initial Pangenome refinement.");
     let refined_pangenome = refine(
         source,
         &initial_pangenome,
@@ -39,8 +31,6 @@ pub fn run_mst_inference(
 
     // Phase 3: Validate the final result.
     refined_pangenome.check_integrity()?;
-
-    println!("\t Succesfully refined.");
 
     Ok(refined_pangenome)
 }

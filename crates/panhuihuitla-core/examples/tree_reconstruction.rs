@@ -222,7 +222,7 @@ fn main() {
                 };
 
                 if ext_matches {
-                    if let Ok(loaded_genomes) = read_unimog_file(&path) {
+                    if let Ok(loaded_genomes) = read_unimog_file(&path,2) {
                         for ag in loaded_genomes {
                             let key = ag.genome_id.to_lowercase();
                             genome_by_lower_id.insert(key, ag);

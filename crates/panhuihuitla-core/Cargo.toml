@@ -10,6 +10,8 @@ rayon = "1.12.0"
 rustc-hash.workspace = true
 serde.workspace = true
 thiserror.workspace = true
+csv = "1.4.0"
+tempfile = "3.27.0"
 
 [lints]
 workspace = true

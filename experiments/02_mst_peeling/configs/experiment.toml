@@ -1,0 +1,10 @@
+
+[experiment]
+name = "mst_peeling"
+description = "Infer pangenomes from weighted adjacency graphs using MST peeling."
+
+[inputs]
+directory = "experiments/01_adjacency_generation/results/adjacency_graphs"
+
+[output]
+directory = "experiments/02_mst_peeling/results"

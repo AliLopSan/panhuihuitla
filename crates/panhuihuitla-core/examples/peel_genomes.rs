@@ -79,7 +79,7 @@ fn process_single_file(
         return Err(format!("Unsupported UNIMOG filename: {filename}"));
     }.to_string();
 
-    let genomes = read_unimog_file(input_path)
+    let genomes = read_unimog_file(input_path,2)
         .map_err(|err| format!("Failed to read unimog file {}: {err}", input_path.display()))?;
 
     if genomes.is_empty(){
