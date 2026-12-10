@@ -1,0 +1,17 @@
+
+# Experiment metadata
+[experiment]
+name = "generalized_adjacency_generation"
+description = "Evaluate the effect of window size on weighted adjacency graph construction."
+
+# Input dataset
+[inputs]
+directory = "data/genomes/genomes_tree3"
+
+# Generalized adjacency parameters
+[adjacency]
+window_sizes = [2, 3, 4, 5, 6, 7]
+
+# Output settings
+[output]
+directory = "experiments/01_adjacency_generation/results"

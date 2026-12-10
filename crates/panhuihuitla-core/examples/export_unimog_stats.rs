@@ -186,7 +186,7 @@ fn main() {
     let mut total_genomes = 0;
 
     for file_path in &genome_files {
-        match read_unimog_file(file_path) {
+        match read_unimog_file(file_path,2) {
             Ok(genomes) => {
                 for ag in &genomes {
                     let s = compute_stats(ag);

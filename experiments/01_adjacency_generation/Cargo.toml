@@ -1,0 +1,15 @@
+
+[package]
+name = "adjacency-generation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+panhuihuitla-core = { path = "../../crates/panhuihuitla-core" }
+serde.workspace = true
+toml.workspace = true
+thiserror = "2.0.21"
+
+[lints]
+workspace = true

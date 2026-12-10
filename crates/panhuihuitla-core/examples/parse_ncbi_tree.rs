@@ -72,7 +72,7 @@ fn main() {
                 if path.is_file() {
                     if let Some(ext) = path.extension() {
                         if ext.eq_ignore_ascii_case("unimog") || ext.eq_ignore_ascii_case("txt") {
-                            if let Ok(genomes) = read_unimog_file(&path) {
+                            if let Ok(genomes) = read_unimog_file(&path,2) {
                                 all_genomes.extend(genomes);
                             }
                         }

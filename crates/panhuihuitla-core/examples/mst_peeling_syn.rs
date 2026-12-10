@@ -43,7 +43,7 @@ fn main() -> Result<(), String> {
     println!("Parsing UNIMOG file: {}", input_dir.display());
     let start = Instant::now();
 
-    let genomes = match read_unimog_file(&input_dir) {
+    let genomes = match read_unimog_file(&input_dir,2) {
         Ok(g) => g,
         Err(err) => {
             eprintln!("Error parsing {}: {err}", input_dir.display());

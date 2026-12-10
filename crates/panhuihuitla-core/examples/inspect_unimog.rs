@@ -16,7 +16,7 @@ fn main() {
     println!("Parsing UNIMOG file: {}", path.display());
     let start = Instant::now();
 
-    let genomes = match read_unimog_file(&path) {
+    let genomes = match read_unimog_file(&path,2) {
         Ok(g) => g,
         Err(err) => {
             eprintln!("Error parsing {}: {err}", path.display());
