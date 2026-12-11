@@ -56,6 +56,8 @@ htmlcov/
 
 # Inference results
 /results/
+# Generated experiment outputs
+/experiments/02_mst_peeling/analysis/data/distributions.json
 
 # Processed data (keep raw and synthetic datasets)
 data/processed/
