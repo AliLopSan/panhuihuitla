@@ -1,4 +1,5 @@
 """Classes for batch experiment analysis."""
+
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -10,9 +11,11 @@ from panhuihuitla.io.reader import read_unimog_file
 @dataclass(frozen=True)
 class PangenomeAnalysisResult:
     """A class to encompass pangenome descriptive statistics."""
+
     organism: str
     window_size: int
     statistics: PangenomeStatistics
+
 
 def analyze_unimog_file(
     path: str | Path,
@@ -26,6 +29,8 @@ def analyze_unimog_file(
         window_size=pangenome.window_size,
         statistics=statistics,
     )
+
+
 def analyze_mst_peeling_results(
     results_directory: str | Path,
 ) -> tuple[PangenomeAnalysisResult, ...]:
@@ -33,18 +38,12 @@ def analyze_mst_peeling_results(
     results_directory = Path(results_directory)
 
     if not results_directory.is_dir():
-        raise FileNotFoundError(
-            f"Results directory not found: {results_directory}"
-        )
+        raise FileNotFoundError(f"Results directory not found: {results_directory}")
 
-    unimog_files = sorted(
-        results_directory.glob("window_*/*_peeled.unimog")
-    )
+    unimog_files = sorted(results_directory.glob("window_*/*_peeled.unimog"))
 
     if not unimog_files:
-        raise FileNotFoundError(
-            f"No peeled UNIMOG files found in {results_directory}"
-        )
+        raise FileNotFoundError(f"No peeled UNIMOG files found in {results_directory}")
 
     results = []
 

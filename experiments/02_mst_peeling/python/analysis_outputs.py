@@ -1,4 +1,3 @@
-
 import csv
 import json
 from dataclasses import asdict
@@ -31,14 +30,16 @@ def write_summary_csv(
         for result in results:
             stats = result.statistics
 
-            writer.writerow({
-                "organism": result.organism,
-                "window_size": result.window_size,
-                "number_of_genomes": stats.number_of_genomes,
-                "pangenome_size": stats.pangenome_size,
-                "core_size": stats.core_size,
-                "shell_size": stats.shell_size,
-            })
+            writer.writerow(
+                {
+                    "organism": result.organism,
+                    "window_size": result.window_size,
+                    "number_of_genomes": stats.number_of_genomes,
+                    "pangenome_size": stats.pangenome_size,
+                    "core_size": stats.core_size,
+                    "shell_size": stats.shell_size,
+                }
+            )
 
 
 def write_distributions_json(

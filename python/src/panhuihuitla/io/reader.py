@@ -1,4 +1,3 @@
-
 import re
 from pathlib import Path
 
@@ -19,9 +18,7 @@ def _parse_header(header: str) -> tuple[str, int, int]:
     match = _HEADER_PATTERN.fullmatch(header)
 
     if match is None:
-        raise UnimogFormatError(
-            f"Invalid UNIMOG header: {header!r}"
-        )
+        raise UnimogFormatError(f"Invalid UNIMOG header: {header!r}")
 
     organism = match.group("organism")
     window_size = int(match.group("window_size"))
@@ -44,16 +41,12 @@ def _parse_genome_content(content: str) -> UnimogGenome:
         entries = path.split()
 
         if not entries:
-            raise UnimogFormatError(
-                "Encountered an empty path in a genome record."
-            )
+            raise UnimogFormatError("Encountered an empty path in a genome record.")
 
         try:
             genes = [int(entry) for entry in entries]
         except ValueError as error:
-            raise UnimogFormatError(
-                f"Invalid gene identifier in path: {path!r}"
-            ) from error
+            raise UnimogFormatError(f"Invalid gene identifier in path: {path!r}") from error
 
         # The sign represents orientation, not a different gene.
         gene_ids.update(abs(gene) for gene in genes)
@@ -85,25 +78,18 @@ def read_unimog_file(path: str | Path) -> UnimogPangenome:
         if current_header is None:
             return
 
-        record_organism, record_window_size, genome_index = (
-            _parse_header(current_header)
-        )
+        record_organism, record_window_size, genome_index = _parse_header(current_header)
 
         if organism_name != record_organism:
             raise UnimogFormatError(
-                f"Unexpected organism {record_organism!r} "
-                f"in header {current_header!r}."
+                f"Unexpected organism {record_organism!r} in header {current_header!r}."
             )
 
         if window_size != record_window_size:
-            raise UnimogFormatError(
-                f"Inconsistent window size in header {current_header!r}."
-            )
+            raise UnimogFormatError(f"Inconsistent window size in header {current_header!r}.")
 
         if genome_index in genome_indices:
-            raise UnimogFormatError(
-                f"Duplicate genome index {genome_index}."
-            )
+            raise UnimogFormatError(f"Duplicate genome index {genome_index}.")
 
         genome_indices.add(genome_index)
 
@@ -113,8 +99,7 @@ def read_unimog_file(path: str | Path) -> UnimogPangenome:
             genome = _parse_genome_content(content)
         except UnimogFormatError as error:
             raise UnimogFormatError(
-                f"Error parsing file '{path}', "
-                f"genome record '{current_header}': {error}"
+                f"Error parsing file '{path}', genome record '{current_header}': {error}"
             ) from error
 
         genomes.append(genome)
@@ -135,13 +120,9 @@ def read_unimog_file(path: str | Path) -> UnimogPangenome:
                 current_header = line[1:].strip()
 
                 if not current_header:
-                    raise UnimogFormatError(
-                        f"Empty header at line {line_number}."
-                    )
+                    raise UnimogFormatError(f"Empty header at line {line_number}.")
 
-                record_organism, record_window_size, _ = (
-                    _parse_header(current_header)
-                )
+                record_organism, record_window_size, _ = _parse_header(current_header)
 
                 if organism_name is None:
                     organism_name = record_organism
@@ -151,8 +132,7 @@ def read_unimog_file(path: str | Path) -> UnimogPangenome:
 
             if current_header is None:
                 raise UnimogFormatError(
-                    f"Genome content found before the first header "
-                    f"at line {line_number}."
+                    f"Genome content found before the first header at line {line_number}."
                 )
 
             current_content.append(line)

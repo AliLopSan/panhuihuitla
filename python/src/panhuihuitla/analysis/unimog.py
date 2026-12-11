@@ -1,15 +1,14 @@
-
 from dataclasses import dataclass
 from pathlib import Path
 
-from panhuihuitla.io.reader import read_unimog_file
-
 from panhuihuitla.io.models import UnimogPangenome
+from panhuihuitla.io.reader import read_unimog_file
 
 
 @dataclass
 class PangenomeStatistics:
     """A dataclass for pangenome basic statistics."""
+
     number_of_genomes: int
     pangenome_size: int
     core_size: int
@@ -23,9 +22,7 @@ def analyze_pangenome(
 ) -> PangenomeStatistics:
     """Calculate basic statistics for a pangenome."""
     if not pangenome.genomes:
-        raise ValueError(
-            "Cannot analyze a pangenome without constituent genomes."
-        )
+        raise ValueError("Cannot analyze a pangenome without constituent genomes.")
 
     gene_sets = [genome.gene_ids for genome in pangenome.genomes]
 
@@ -40,18 +37,15 @@ def analyze_pangenome(
         pangenome_size=len(pangenome_genes),
         core_size=len(core_genes),
         shell_size=len(pangenome_genes - core_genes),
-        genes_per_genome=tuple(
-            len(genome.gene_ids)
-            for genome in pangenome.genomes
-        ),
-        path_lengths_per_genome=tuple(
-            genome.path_lengths
-            for genome in pangenome.genomes
-        ),
+        genes_per_genome=tuple(len(genome.gene_ids) for genome in pangenome.genomes),
+        path_lengths_per_genome=tuple(genome.path_lengths for genome in pangenome.genomes),
     )
+
 
 @dataclass(frozen=True)
 class PangenomeAnalysisResult:
+    """Compact Data Class to store individual analysis results."""
+
     organism: str
     window_size: int
     statistics: PangenomeStatistics

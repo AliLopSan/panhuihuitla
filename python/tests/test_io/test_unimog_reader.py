@@ -1,4 +1,3 @@
-
 import pytest
 
 from panhuihuitla.io import UnimogFormatError
@@ -25,7 +24,6 @@ def test_read_unimog_file(tmp_path):
 
     # Gene identifiers are counted by absolute value.
     assert pangenome.genomes[0].gene_ids == {1, 2, 3, 4, 5, 6}
-
 
     assert pangenome.genomes[1].gene_ids == {2, 3, 4, 7}
 

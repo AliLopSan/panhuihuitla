@@ -1,16 +1,13 @@
-
 import tomllib
 from pathlib import Path
 
+from analysis_outputs import (
+    write_distributions_json,
+    write_summary_csv,
+)
 from panhuihuitla.analysis.experiment import (
     analyze_mst_peeling_results,
 )
-
-from analysis_outputs import (
-    write_summary_csv,
-    write_distributions_json,
-)
-
 
 EXPERIMENT_DIR = Path(__file__).resolve().parent.parent
 CONFIG_PATH = EXPERIMENT_DIR / "configs" / "experiment.toml"
@@ -26,13 +23,9 @@ def main():
 
     repository_root = EXPERIMENT_DIR.parents[1]
 
-    results_directory = (
-        repository_root / config["output"]["directory"]
-    )
+    results_directory = repository_root / config["output"]["directory"]
 
-    analysis_directory = (
-        repository_root / config["analysis"]["output_directory"]
-    )
+    analysis_directory = repository_root / config["analysis"]["output_directory"]
 
     results = analyze_mst_peeling_results(results_directory)
 

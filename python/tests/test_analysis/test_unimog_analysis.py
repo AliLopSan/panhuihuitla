@@ -1,10 +1,9 @@
-
 import pytest
 
 from panhuihuitla.analysis import analyze_pangenome
+from panhuihuitla.analysis.unimog import analyze_unimog_file
 from panhuihuitla.io import UnimogGenome
 from panhuihuitla.io import UnimogPangenome
-from panhuihuitla.analysis.unimog import analyze_unimog_file
 
 
 def test_analyze_pangenome():
@@ -79,15 +78,12 @@ def test_analyze_pangenome_rejects_empty_pangenome():
     with pytest.raises(ValueError):
         analyze_pangenome(pangenome)
 
+
 def test_analyze_unimog_file(tmp_path):
+    """Single peeled pangenome test."""
     unimog_file = tmp_path / "organism_window_2_peeled.unimog"
 
-    unimog_file.write_text(
-        ">organism_window_2_0\n"
-        "1 2 | 3 4\n"
-        ">organism_window_2_1\n"
-        "2 3 | 4 5\n"
-    )
+    unimog_file.write_text(">organism_window_2_0\n1 2 | 3 4\n>organism_window_2_1\n2 3 | 4 5\n")
 
     result = analyze_unimog_file(unimog_file)
 
