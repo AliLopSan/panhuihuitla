@@ -37,6 +37,9 @@ def _parse_genome_content(content: str) -> UnimogGenome:
 
     paths = content.split("|")
 
+    if paths and not paths[-1].strip():
+        paths.pop()
+
     for path in paths:
         entries = path.split()
 
@@ -105,7 +108,16 @@ def read_unimog_file(path: str | Path) -> UnimogPangenome:
         genome_indices.add(genome_index)
 
         content = " ".join(current_content)
-        genomes.append(_parse_genome_content(content))
+
+        try:
+            genome = _parse_genome_content(content)
+        except UnimogFormatError as error:
+            raise UnimogFormatError(
+                f"Error parsing file '{path}', "
+                f"genome record '{current_header}': {error}"
+            ) from error
+
+        genomes.append(genome)
 
         current_header = None
         current_content = []
