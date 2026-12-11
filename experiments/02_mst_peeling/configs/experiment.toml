@@ -8,3 +8,6 @@ directory = "experiments/01_adjacency_generation/results/adjacency_graphs"
 
 [output]
 directory = "experiments/02_mst_peeling/results"
+
+[analysis]
+output_directory = "experiments/02_mst_peeling/analysis"
