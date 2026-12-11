@@ -4,6 +4,7 @@ import pytest
 from panhuihuitla.analysis import analyze_pangenome
 from panhuihuitla.io import UnimogGenome
 from panhuihuitla.io import UnimogPangenome
+from panhuihuitla.analysis.unimog import analyze_unimog_file
 
 
 def test_analyze_pangenome():
@@ -31,8 +32,8 @@ def test_analyze_pangenome():
 
     assert statistics.number_of_genomes == 3
     assert statistics.pangenome_size == 6
-    assert statistics.core_genome_size == 2
-    assert statistics.accessory_genome_size == 4
+    assert statistics.core_size == 2
+    assert statistics.shell_size == 4
 
     assert statistics.genes_per_genome == (4, 4, 3)
 
@@ -63,8 +64,8 @@ def test_analyze_pangenome_with_empty_core():
     statistics = analyze_pangenome(pangenome)
 
     assert statistics.pangenome_size == 4
-    assert statistics.core_genome_size == 0
-    assert statistics.accessory_genome_size == 4
+    assert statistics.core_size == 0
+    assert statistics.shell_size == 4
 
 
 def test_analyze_pangenome_rejects_empty_pangenome():
@@ -77,3 +78,28 @@ def test_analyze_pangenome_rejects_empty_pangenome():
 
     with pytest.raises(ValueError):
         analyze_pangenome(pangenome)
+
+def test_analyze_unimog_file(tmp_path):
+    unimog_file = tmp_path / "organism_window_2_peeled.unimog"
+
+    unimog_file.write_text(
+        ">organism_window_2_0\n"
+        "1 2 | 3 4\n"
+        ">organism_window_2_1\n"
+        "2 3 | 4 5\n"
+    )
+
+    result = analyze_unimog_file(unimog_file)
+
+    assert result.organism == "organism"
+    assert result.window_size == 2
+
+    assert result.statistics.number_of_genomes == 2
+    assert result.statistics.pangenome_size == 5
+    assert result.statistics.core_size == 3
+    assert result.statistics.shell_size == 2
+    assert result.statistics.genes_per_genome == (4, 4)
+    assert result.statistics.path_lengths_per_genome == (
+        (2, 2),
+        (2, 2),
+    )
