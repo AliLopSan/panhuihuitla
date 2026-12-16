@@ -34,11 +34,6 @@ htmlcov/
 # Jupyter
 .ipynb_checkpoints/
 
-# Temporary and backup files
-*.py~
-*.pyc~
-*~
-
 # ==================================================
 # Rust
 # ==================================================
@@ -51,11 +46,29 @@ htmlcov/
 *.rs.bk
 
 # ==================================================
+# Node.js and web
+# ==================================================
+
+# Dependencies and build outputs (if any appear at repo root)
+node_modules/
+dist/
+dist-ssr/
+
+# Package manager logs and local env files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.local
+
+# ==================================================
 # Generated data and results
 # ==================================================
 
 # Inference results
 /results/
+
 # Generated experiment outputs
 /experiments/02_mst_peeling/analysis/data/distributions.json
 
@@ -70,7 +83,8 @@ data/processed/
 .idea/
 
 # VS Code
-.vscode/
+.vscode/*
+!.vscode/extensions.json
 
 # ==================================================
 # Operating system files
@@ -90,11 +104,14 @@ Desktop.ini
 *~
 
 # ==================================================
-# Temporary files
+# Temporary and backup files
 # ==================================================
 
+*.py~
+*.pyc~
 *.tmp
 *.temp
 *.swp
 *.swo
 *.bak
+*~
