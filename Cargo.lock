@@ -3,6 +3,10 @@
 version = 4
 
 [[package]]
+name = "Cargo"
+version = "0.1.0"
+
+[[package]]
 name = "adjacency-generation"
 version = "0.1.0"
 dependencies = [
