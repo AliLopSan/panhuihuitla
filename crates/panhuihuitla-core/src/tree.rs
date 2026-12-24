@@ -1,6 +1,6 @@
+use crate::model::WeightedAdjacencyGraph;
 use std::cell::RefCell;
 use std::rc::{Rc, Weak};
-use crate::model::WeightedAdjacencyGraph;
 
 #[derive(Debug, Clone)]
 pub struct TreeNode {
@@ -142,7 +142,11 @@ impl Tree {
             if trimmed.starts_with('(') {
                 end = match trimmed.rfind(')') {
                     Some(idx) => idx as isize,
-                    None => return Err(format!("Invalid Newick string (missing closing ')'): {trimmed}")),
+                    None => {
+                        return Err(format!(
+                            "Invalid Newick string (missing closing ')'): {trimmed}"
+                        ));
+                    }
                 };
                 let inner = &trimmed[1..end as usize];
                 Self::_parse_subtree(&child_node, inner)?;
@@ -153,9 +157,10 @@ impl Tree {
 
             if let Some(colon_idx) = label_part.rfind(':') {
                 let (lbl, dist_str) = label_part.split_at(colon_idx);
-                let dist_val = dist_str[1..].trim().parse::<f64>().map_err(|_| {
-                    format!("Invalid distance in Newick string: {dist_str}")
-                })?;
+                let dist_val = dist_str[1..]
+                    .trim()
+                    .parse::<f64>()
+                    .map_err(|_| format!("Invalid distance in Newick string: {dist_str}"))?;
                 child_node.borrow_mut().dist = Some(dist_val);
                 label_part = lbl.trim();
             }
@@ -192,8 +197,6 @@ impl Tree {
         children.push(current);
         Ok(children)
     }
-
-    
 }
 
 #[cfg(test)]
@@ -205,7 +208,10 @@ mod tests {
         let newick = "(Man:0.1,Chimp:0.2,(Dog:0.3,Cat:0.4)Ancestor:0.05)Root;";
         let tree = Tree::parse_newick(newick).expect("Should parse Newick");
 
-        assert_eq!(tree.root.as_ref().unwrap().borrow().label.as_deref(), Some("Root"));
+        assert_eq!(
+            tree.root.as_ref().unwrap().borrow().label.as_deref(),
+            Some("Root")
+        );
         let leaves: Vec<String> = tree
             .leaves()
             .map(|n| n.borrow().label.clone().unwrap())

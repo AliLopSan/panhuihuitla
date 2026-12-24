@@ -1,2 +1,2 @@
-pub mod tree;
 pub mod prim;
+pub mod tree;

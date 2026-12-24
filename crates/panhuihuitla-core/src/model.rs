@@ -135,7 +135,6 @@ impl Path {
     }
 }
 
-
 pub struct EdgeIter<'a> {
     nodes: &'a [GenomeNode],
     current_idx: usize,
@@ -167,7 +166,6 @@ impl<'a> Iterator for EdgeIter<'a> {
         None
     }
 }
-
 
 #[derive(Debug, Clone)]
 pub struct Genome {
@@ -271,8 +269,8 @@ impl Genome {
         let v_node = &self.nodes[v_id.0 as usize];
 
         // An undirected edge exists if u points to v OR v points to u
-        (u_node.next == Some(v_id) || u_node.prev == Some(v_id)) ||
-            (v_node.next == Some(u_id) || v_node.prev == Some(u_id))
+        (u_node.next == Some(v_id) || u_node.prev == Some(v_id))
+            || (v_node.next == Some(u_id) || v_node.prev == Some(u_id))
     }
     /// Adds a new edge, handles all possible path merge inconvinients
     pub fn add_edge(&mut self, u: u32, v: u32) -> bool {
@@ -298,8 +296,16 @@ impl Genome {
             }
         }
 
-        let u_id = if u_exists { self.gene_to_id[&u] } else { self.add_node(u) };
-        let v_id = if v_exists { self.gene_to_id[&v] } else { self.add_node(v) };
+        let u_id = if u_exists {
+            self.gene_to_id[&u]
+        } else {
+            self.add_node(u)
+        };
+        let v_id = if v_exists {
+            self.gene_to_id[&v]
+        } else {
+            self.add_node(v)
+        };
 
         if !u_exists && !v_exists {
             self.handle_both_new(u_id, v_id)
@@ -308,7 +314,6 @@ impl Genome {
         } else {
             self.handle_path_merge(u_id, v_id)
         }
-
     }
     /// Helper to get a Path handle from any node by walking its boundaries
     pub fn get_path_from_node(&self, node_id: NodeId) -> Path {
@@ -332,7 +337,10 @@ impl Genome {
 
         self.heads.insert(u_val);
         self.tails.insert(v_val);
-        debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge");
+        debug_assert!(
+            self.check_integrity().is_ok(),
+            "Genome invariant violated after add_edge"
+        );
         true
     }
 
@@ -348,7 +356,10 @@ impl Genome {
             self.tails.remove(&tail_val);
             path.append(&mut self.nodes, new_id);
             self.tails.insert(new_val);
-            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge");
+            debug_assert!(
+                self.check_integrity().is_ok(),
+                "Genome invariant violated after add_edge"
+            );
             return true;
         }
 
@@ -356,7 +367,10 @@ impl Genome {
             self.heads.remove(&head_val);
             path.prepend(&mut self.nodes, new_id);
             self.heads.insert(new_val);
-            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge");
+            debug_assert!(
+                self.check_integrity().is_ok(),
+                "Genome invariant violated after add_edge"
+            );
             return true;
         }
 
@@ -386,7 +400,10 @@ impl Genome {
             self.tails.remove(&u_tail_val);
             self.heads.remove(&v_head_val);
             u_path.extend(&mut self.nodes, v_path);
-            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge");
+            debug_assert!(
+                self.check_integrity().is_ok(),
+                "Genome invariant violated after add_edge"
+            );
             return true;
         }
 
@@ -395,7 +412,10 @@ impl Genome {
             self.tails.remove(&v_tail_val);
             self.heads.remove(&u_head_val);
             v_path.extend(&mut self.nodes, u_path);
-            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge");
+            debug_assert!(
+                self.check_integrity().is_ok(),
+                "Genome invariant violated after add_edge"
+            );
             return true;
         }
 
@@ -417,7 +437,10 @@ impl Genome {
                 u_path.extend(&mut self.nodes, rev_v);
                 self.heads.insert(new_tail_val);
             }
-            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge");
+            debug_assert!(
+                self.check_integrity().is_ok(),
+                "Genome invariant violated after add_edge"
+            );
             return true;
         }
 
@@ -426,7 +449,10 @@ impl Genome {
             self.heads.remove(&v_head_val);
             self.tails.remove(&u_tail_val);
             u_path.extend(&mut self.nodes, v_path);
-            debug_assert!(self.check_integrity().is_ok(), "Genome invariant violated after add_edge");
+            debug_assert!(
+                self.check_integrity().is_ok(),
+                "Genome invariant violated after add_edge"
+            );
             return true;
         }
 
@@ -478,7 +504,7 @@ impl Genome {
         true
     }
     pub fn print_paths(&self) {
-        println!("=== Genome {} ===",self.genome_id);
+        println!("=== Genome {} ===", self.genome_id);
         if self.heads.is_empty() {
             println!("(No active paths found)");
             return;
@@ -501,8 +527,10 @@ impl Genome {
             let path_obj = Path::new(head_id, self.gene_to_id[&tail_val]);
             let len = path_obj.len(&self.nodes);
 
-            println!("\tPath [Head: {}, Tail: {}, Length: {}]:\n\t {:?}",
-                     head_val, tail_val, len, path_genes);
+            println!(
+                "\tPath [Head: {}, Tail: {}, Length: {}]:\n\t {:?}",
+                head_val, tail_val, len, path_genes
+            );
         }
         println!("===============================");
     }
@@ -586,7 +614,6 @@ impl Genome {
     }
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -602,24 +629,24 @@ mod tests {
         let mut g1 = Genome::new("g1");
         let node = 1;
         g1.add_node(node);
-        assert_eq!(g1.num_genes(),1);
+        assert_eq!(g1.num_genes(), 1);
     }
     #[test]
     fn edge_addition_both_new() {
         let mut g1 = Genome::new("g1");
         g1.add_edge(0, 1);
-        assert_eq!(g1.num_genes(),2);
+        assert_eq!(g1.num_genes(), 2);
     }
     #[test]
-    fn edge_addition_single_new(){
+    fn edge_addition_single_new() {
         let mut g1 = Genome::new("g1");
         g1.add_edge(0, 1);
         g1.add_edge(1, 2);
-        assert_eq!(g1.num_genes(),3);
+        assert_eq!(g1.num_genes(), 3);
         assert_eq!(g1.heads.len(), 1);
     }
     #[test]
-    fn path_merge_head_head(){
+    fn path_merge_head_head() {
         let mut g1 = Genome::new("g1");
         assert!(g1.add_path_sequence(&[1, 2]));
         assert!(g1.add_path_sequence(&[3, 4, 5]));
@@ -633,7 +660,7 @@ mod tests {
         assert!(g1.tails.contains(&5));
     }
     #[test]
-    fn path_merge_tail_tail(){
+    fn path_merge_tail_tail() {
         let mut g1 = Genome::new("g1");
         assert!(g1.add_path_sequence(&[1, 2]));
         assert!(g1.add_path_sequence(&[3, 4, 5]));
@@ -650,7 +677,7 @@ mod tests {
         assert!(g1.tails.contains(&1));
     }
     #[test]
-    fn path_merge_head_tail(){
+    fn path_merge_head_tail() {
         let mut g1 = Genome::new("g1");
         assert!(g1.add_path_sequence(&[1, 2]));
         assert!(g1.add_path_sequence(&[3, 4, 5]));
@@ -658,7 +685,7 @@ mod tests {
 
         // Verify the exact node order from head to tail
         let seq = extract_sequence(&g1, 2);
-        assert_eq!(seq, vec![3, 4, 5, 1,2]);
+        assert_eq!(seq, vec![3, 4, 5, 1, 2]);
 
         // Verify head and tail bookkeeping sets are consistent
         assert_eq!(g1.heads.len(), 1);
@@ -682,7 +709,7 @@ mod tests {
     }
 
     #[test]
-    fn check_valid_path_forest(){
+    fn check_valid_path_forest() {
         let mut g = Genome::new("G");
         assert!(g.add_path_sequence(&[1, 2, 3, 4]));
         assert!(g.check_integrity().is_ok())

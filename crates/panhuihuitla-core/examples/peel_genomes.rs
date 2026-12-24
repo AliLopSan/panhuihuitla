@@ -3,10 +3,10 @@ use std::fs::{self, File};
 use std::io::{self, BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::process;
-use std::time::{Duration,Instant};
+use std::time::{Duration, Instant};
 
 use panhuihuitla_core::datastructures::genome::WeightedAdjacencyGraph;
-use panhuihuitla_core::io::unimog::reader::{read_unimog_file, AdjacencyGenome};
+use panhuihuitla_core::io::unimog::reader::{AdjacencyGenome, read_unimog_file};
 use panhuihuitla_core::io::unimog::writer::write_unimog_file;
 use panhuihuitla_core::peeling::pipeline::run_mst_inference;
 use panhuihuitla_core::tools::id_pool::GlobalIDPool;
@@ -15,7 +15,7 @@ const RUN_DATE: &str = "2026-12-07";
 
 struct SummaryRecord {
     organism: String,
-    num_genes:usize,
+    num_genes: usize,
     num_genomes: usize,
     num_core_genes: usize,
     inference_duration: Duration,
@@ -35,9 +35,7 @@ fn find_unimog_files(dir: &Path) -> io::Result<Vec<PathBuf>> {
         if let Some(filename) = path.file_name().and_then(|s| s.to_str()) {
             let filename_lower = filename.to_ascii_lowercase();
 
-            if filename_lower.ends_with(".unimog")
-                || filename_lower.ends_with(".unimog.txt")
-            {
+            if filename_lower.ends_with(".unimog") || filename_lower.ends_with(".unimog.txt") {
                 files.push(path);
             }
         }
@@ -60,7 +58,7 @@ pub fn combine_genomes_to_graph(genomes: &[AdjacencyGenome]) -> WeightedAdjacenc
 }
 
 fn process_single_file(
-    input_path : &Path,
+    input_path: &Path,
     output_path: &Path,
     id_pool: &mut GlobalIDPool,
 ) -> Result<SummaryRecord, String> {
@@ -77,19 +75,23 @@ fn process_single_file(
         &filename[..filename.len() - ".unimog".len()]
     } else {
         return Err(format!("Unsupported UNIMOG filename: {filename}"));
-    }.to_string();
+    }
+    .to_string();
 
-    let genomes = read_unimog_file(input_path,2)
+    let genomes = read_unimog_file(input_path, 2)
         .map_err(|err| format!("Failed to read unimog file {}: {err}", input_path.display()))?;
 
-    if genomes.is_empty(){
+    if genomes.is_empty() {
         return Err(format!("No genomes found in {}", input_path.display()));
     }
 
     let combined = combine_genomes_to_graph(&genomes);
 
-    if combined.is_empty(){
-        return Err(format!("Empty adjacency graph for {}", input_path.display()));
+    if combined.is_empty() {
+        return Err(format!(
+            "Empty adjacency graph for {}",
+            input_path.display()
+        ));
     }
     let inference_start = Instant::now();
     let pangenome = run_mst_inference(&combined, &organism, id_pool)?;
@@ -101,48 +103,50 @@ fn process_single_file(
 
     Ok(SummaryRecord {
         organism,
-        num_genes:pangenome.total_gene_count(),
-        num_genomes:pangenome.len(),
-        num_core_genes:pangenome.core().len(),
+        num_genes: pangenome.total_gene_count(),
+        num_genomes: pangenome.len(),
+        num_core_genes: pangenome.core().len(),
         inference_duration: inference_start.elapsed(),
     })
 }
 
-fn write_summary_csv(csv_path: &Path, records:&[SummaryRecord]) -> Result<(), String> {
+fn write_summary_csv(csv_path: &Path, records: &[SummaryRecord]) -> Result<(), String> {
     let file = File::create(csv_path)
         .map_err(|err| format!("Failed to create csv file {}: {}", csv_path.display(), err))?;
     let mut wtr = BufWriter::new(file);
 
-    writeln!(wtr,
-             "organism,num_genes,num_genomes,num_core_genes,inference_time_sec"
-    ).map_err(|err| format!("Failed to write csv header {err}"))?;
+    writeln!(
+        wtr,
+        "organism,num_genes,num_genomes,num_core_genes,inference_time_sec"
+    )
+    .map_err(|err| format!("Failed to write csv header {err}"))?;
 
     for rec in records {
-        writeln!(wtr,
-        "{},{},{},{},{:.2}",
-        rec.organism,
-        rec.num_genes, rec.num_genomes,
-        rec.num_core_genes,
-        rec.inference_duration.as_secs_f64()
-        ).map_err(|err| format!("Failed to write csv row for {} {err}", rec.organism))?;
+        writeln!(
+            wtr,
+            "{},{},{},{},{:.2}",
+            rec.organism,
+            rec.num_genes,
+            rec.num_genomes,
+            rec.num_core_genes,
+            rec.inference_duration.as_secs_f64()
+        )
+        .map_err(|err| format!("Failed to write csv row for {} {err}", rec.organism))?;
     }
 
-    wtr
-        .flush()
+    wtr.flush()
         .map_err(|err| format!("Failed to flush csv file {err}"))?;
     Ok(())
 }
 
 fn main() -> Result<(), String> {
-    let input_dir = env::args()
-        .nth(1)
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from (env!("CARGO_MANIFEST_DIR"))
-            .join("../../data/genomes/genomes_tree3/"));
+    let input_dir = env::args().nth(1).map(PathBuf::from).unwrap_or_else(|| {
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/genomes/genomes_tree3/")
+    });
 
     let results_dir = PathBuf::from("results/inference/2026-12-07/tree_3/");
-    fs::create_dir_all(&results_dir).
-        map_err(|err| format!("Failed to create results directory {err}"))?;
+    fs::create_dir_all(&results_dir)
+        .map_err(|err| format!("Failed to create results directory {err}"))?;
 
     let genome_files = match find_unimog_files(&input_dir) {
         Ok(f) => f,
@@ -163,11 +167,13 @@ fn main() -> Result<(), String> {
         let mut id_pool = GlobalIDPool::new(0);
         match process_single_file(file, &results_dir, &mut id_pool) {
             Ok(record) => {
-                println!("{}:{} genomes, {} core genes in {}",
-                         record.organism,
-                         record.num_genomes,
-                         record.num_core_genes,
-                         record.inference_duration.as_secs_f64());
+                println!(
+                    "{}:{} genomes, {} core genes in {}",
+                    record.organism,
+                    record.num_genomes,
+                    record.num_core_genes,
+                    record.inference_duration.as_secs_f64()
+                );
                 records.push(record);
             }
             Err(err) => {

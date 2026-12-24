@@ -18,10 +18,7 @@ pub enum AdjacencyGraphIoError {
     InvalidHeader,
 
     #[error("invalid row {row}: {reason}")]
-    InvalidRow {
-        row: usize,
-        reason: String,
-    },
+    InvalidRow { row: usize, reason: String },
 
     #[error(
         "invalid undirected edge at row {row}: expected source < target, got ({source_gene}, {target_gene})"
@@ -39,7 +36,6 @@ pub enum AdjacencyGraphIoError {
         target_gene: u32,
     },
 }
-
 
 #[cfg(test)]
 mod tests {

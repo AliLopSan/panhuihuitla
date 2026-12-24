@@ -1,19 +1,12 @@
 use rustc_hash::FxHashMap;
 
-use crate::datastructures::{
-    Genome,
-    Pangenome,
-    WeightedAdjacencyGraph,
-};
+use crate::datastructures::{Genome, Pangenome, WeightedAdjacencyGraph};
 
 use crate::tools::GlobalIDPool;
 
 pub type ResidualGraph = FxHashMap<(u32, u32), i64>;
 
-pub fn build_residuals(
-    source: &WeightedAdjacencyGraph,
-    pangenome: &Pangenome,
-) -> ResidualGraph {
+pub fn build_residuals(source: &WeightedAdjacencyGraph, pangenome: &Pangenome) -> ResidualGraph {
     let endogenous_weights = pangenome.compute_weighted_adjacencies();
     let mut residuals = ResidualGraph::default();
 
@@ -25,13 +18,9 @@ pub fn build_residuals(
 
         let edge = if u <= v { (u, v) } else { (v, u) };
 
-        let endogenous_weight = endogenous_weights
-            .get(&edge)
-            .copied()
-            .unwrap_or(0);
+        let endogenous_weight = endogenous_weights.get(&edge).copied().unwrap_or(0);
 
-        let residual =
-            i64::from(source_weight) - i64::from(endogenous_weight);
+        let residual = i64::from(source_weight) - i64::from(endogenous_weight);
 
         residuals.insert(edge, residual);
     }
@@ -51,13 +40,9 @@ pub fn build_sorted_residuals(
         .collect();
 
     // Descending weight, then ascending edge for deterministic ties.
-    sorted_residuals.sort_by(
-        |(edge_a, weight_a), (edge_b, weight_b)| {
-            weight_b
-                .cmp(weight_a)
-                .then_with(|| edge_a.cmp(edge_b))
-        },
-    );
+    sorted_residuals.sort_by(|(edge_a, weight_a), (edge_b, weight_b)| {
+        weight_b.cmp(weight_a).then_with(|| edge_a.cmp(edge_b))
+    });
 
     sorted_residuals
 }
@@ -78,7 +63,7 @@ fn can_safely_add_edge(genome: &Genome, u: u32, v: u32) -> bool {
         return true;
     }
 
-    if has_u && has_v{
+    if has_u && has_v {
         return false;
     }
 
@@ -89,10 +74,7 @@ fn can_safely_add_edge(genome: &Genome, u: u32, v: u32) -> bool {
     u_ok && v_ok
 }
 
-fn find_slack(
-    pangenome: &Pangenome,
-    edge: (u32, u32),
-) -> Vec<usize> {
+fn find_slack(pangenome: &Pangenome, edge: (u32, u32)) -> Vec<usize> {
     let mut slack = Vec::new();
     let (u, v) = edge;
 
@@ -105,19 +87,13 @@ fn find_slack(
     slack
 }
 
-fn new_genome_with_edge(
-    edge: (u32, u32),
-    id_pool: &mut GlobalIDPool,
-) -> Result<Genome, String> {
+fn new_genome_with_edge(edge: (u32, u32), id_pool: &mut GlobalIDPool) -> Result<Genome, String> {
     let genome_id = id_pool.get_next_id().to_string();
 
     let mut genome = Genome::new(genome_id);
 
     if !genome.add_edge(edge.0, edge.1) {
-        return Err(format!(
-            "Failed to create a genome with edge {:?}",
-            edge
-        ));
+        return Err(format!("Failed to create a genome with edge {:?}", edge));
     }
 
     Ok(genome)
@@ -144,12 +120,15 @@ pub fn refine(
                 let mut candidate = pangenome.genomes()[index].clone();
 
                 if !candidate.add_edge(edge.0, edge.1) {
-                    println!("Genome {} with \n\tHEADS:{:?}, \n\tTAILS{:?}",
-                             candidate.genome_id,
-                             candidate.heads, candidate.tails);
+                    println!(
+                        "Genome {} with \n\tHEADS:{:?}, \n\tTAILS{:?}",
+                        candidate.genome_id, candidate.heads, candidate.tails
+                    );
                     return Err(format!(
                         "Genome {} was selected as compatible but rejected edge {:?} \n {:?}",
-                        candidate.genome_id, edge, candidate.print_paths()
+                        candidate.genome_id,
+                        edge,
+                        candidate.print_paths()
                     ));
                 }
 

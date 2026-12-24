@@ -1,6 +1,6 @@
+pub mod adjacency_graph;
 pub mod genome;
 pub mod pangenome;
-pub mod adjacency_graph;
 
 pub use crate::datastructures::genome::{Genome, WeightedAdjacencyGraph};
 pub use crate::datastructures::pangenome::Pangenome;

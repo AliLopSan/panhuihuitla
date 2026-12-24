@@ -1,10 +1,10 @@
-use std::{env, fs};
 use std::path::PathBuf;
 use std::process;
 use std::time::Instant;
+use std::{env, fs};
 
 use panhuihuitla_core::datastructures::genome::WeightedAdjacencyGraph;
-use panhuihuitla_core::io::unimog::reader::{read_unimog_file, AdjacencyGenome};
+use panhuihuitla_core::io::unimog::reader::{AdjacencyGenome, read_unimog_file};
 use panhuihuitla_core::io::unimog::writer::write_unimog_file;
 use panhuihuitla_core::peeling::pipeline::run_mst_inference;
 use panhuihuitla_core::tools::id_pool::GlobalIDPool;
@@ -26,7 +26,9 @@ fn main() -> Result<(), String> {
 
     let input_dir = match args.next() {
         Some(dir) => PathBuf::from(dir),
-        None => PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/genomes/aristolochia.unimog"),
+        None => {
+            PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/genomes/aristolochia.unimog")
+        }
     };
 
     let output_uni = match args.next() {
@@ -43,7 +45,7 @@ fn main() -> Result<(), String> {
     println!("Parsing UNIMOG file: {}", input_dir.display());
     let start = Instant::now();
 
-    let genomes = match read_unimog_file(&input_dir,2) {
+    let genomes = match read_unimog_file(&input_dir, 2) {
         Ok(g) => g,
         Err(err) => {
             eprintln!("Error parsing {}: {err}", input_dir.display());
@@ -72,7 +74,7 @@ fn main() -> Result<(), String> {
         pangenome.len()
     );
 
-    write_unimog_file(output_uni,&pangenome);
+    write_unimog_file(output_uni, &pangenome);
 
     Ok(())
 }

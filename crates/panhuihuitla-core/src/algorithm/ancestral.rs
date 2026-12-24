@@ -1,6 +1,6 @@
 use crate::model::WeightedAdjacencyGraph;
-use rustc_hash::FxHashMap;
 use crate::tree::Tree;
+use rustc_hash::FxHashMap;
 
 pub trait AncestralReconstructionRule {
     /// Computes the ancestral graph given the graphs of its children.
@@ -78,10 +78,7 @@ impl AncestralReconstructionRule for MajorityUnitaryRule {
     }
 }
 
-pub fn run_ancestral_reconstruction(
-    tree: &Tree,
-    rule: &impl AncestralReconstructionRule,
-) {
+pub fn run_ancestral_reconstruction(tree: &Tree, rule: &impl AncestralReconstructionRule) {
     // postorder() guarantees children are processed before their parents
     for node_rc in tree.postorder() {
         let mut borrow = node_rc.borrow_mut();
@@ -164,9 +161,9 @@ mod tests {
     }
 
     fn sample_children() -> (
-    WeightedAdjacencyGraph,
-    WeightedAdjacencyGraph,
-    WeightedAdjacencyGraph,
+        WeightedAdjacencyGraph,
+        WeightedAdjacencyGraph,
+        WeightedAdjacencyGraph,
     ) {
         // Child 1: (1, 2) w=5, (2, 3) w=2
         let mut g1 = WeightedAdjacencyGraph::default();

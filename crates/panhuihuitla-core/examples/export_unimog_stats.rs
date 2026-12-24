@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use std::process;
 use std::time::Instant;
 
-use panhuihuitla_core::io::unimog::reader::{read_unimog_file, AdjacencyGenome};
+use panhuihuitla_core::io::unimog::reader::{AdjacencyGenome, read_unimog_file};
 use panhuihuitla_core::tools::component::TopologicalExplorer;
 use rustc_hash::FxHashMap;
 
@@ -186,7 +186,7 @@ fn main() {
     let mut total_genomes = 0;
 
     for file_path in &genome_files {
-        match read_unimog_file(file_path,2) {
+        match read_unimog_file(file_path, 2) {
             Ok(genomes) => {
                 for ag in &genomes {
                     let s = compute_stats(ag);
@@ -205,7 +205,7 @@ fn main() {
                         s.max_weight,
                         s.avg_weight
                     )
-                        .expect("Failed to write CSV row");
+                    .expect("Failed to write CSV row");
                     total_genomes += 1;
                 }
             }
