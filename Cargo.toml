@@ -3,7 +3,8 @@ resolver = "2"
 members = [
     "crates/panhuihuitla-core",
     "experiments/01_adjacency_generation",
-    "experiments/02_mst_peeling", "experiments/03_ancestral_pangenomes",
+    "experiments/02_mst_peeling",
+    "experiments/03_ancestral_pangenomes",
 ]
 
 [workspace.package]

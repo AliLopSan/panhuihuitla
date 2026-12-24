@@ -3,13 +3,20 @@
 version = 4
 
 [[package]]
-name = "Cargo"
-version = "0.1.0"
-
-[[package]]
 name = "adjacency-generation"
 version = "0.1.0"
 dependencies = [
+ "panhuihuitla-core",
+ "serde",
+ "thiserror",
+ "toml",
+]
+
+[[package]]
+name = "ancestral_pangenomes"
+version = "0.1.0"
+dependencies = [
+ "indicatif",
  "panhuihuitla-core",
  "serde",
  "thiserror",
