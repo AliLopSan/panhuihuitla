@@ -1,17 +1,20 @@
+use std::path::Path;
+
+use crate::configs::ExperimentConfig;
 use crate::error::PipelineError;
+use crate::preprocessing;
 
-pub fn run() -> Result<(), PipelineError> {
-    println!("Starting ancestral pangenome pipeline...");
+pub fn run(config: &ExperimentConfig, project_root: &Path) -> Result<(), PipelineError> {
+    println!("Starting experiment: {}", config.experiment.name);
 
-    // Step 1: Weighted adjacency preprocessing
+    preprocessing::run(config, project_root)?;
 
-    // Step 2: Steinerization
+    // Future steps:
+    // steinerization::run(config, project_root)?;
+    // multiplicities::run(config, project_root)?;
+    // peeling::run(config, project_root)?;
 
-    // Step 3: Multiplicity computation
-
-    // Step 4: MST peeling
-
-    println!("Ancestral pangenome pipeline completed.");
+    println!("\nExperiment completed successfully.");
 
     Ok(())
 }

@@ -72,6 +72,9 @@ lerna-debug.log*
 # Generated experiment outputs
 /experiments/02_mst_peeling/analysis/data/distributions.json
 
+# Generated outputs from ancestral pangenome experiments
+experiments/03_ancestral_pangenomes/results/
+
 # Processed data (keep raw and synthetic datasets)
 data/processed/
 

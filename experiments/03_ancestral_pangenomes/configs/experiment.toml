@@ -1,0 +1,27 @@
+[experiment]
+name = "ancestral_pangenomes"
+description = "Infer ancestral pangenomes from weighted adjacency graphs using MST peeling."
+
+# Input dataset
+[inputs]
+directory = "data/genomes/genomes_tree3"
+
+# Generalized adjacency parameters
+[adjacency]
+window_sizes = [2, 3, 4, 5, 6, 7]
+
+# Output locations
+[output]
+directory = "experiments/03_ancestral_pangenomes/results"
+
+[preprocessing]
+directory = "experiments/03_ancestral_pangenomes/results/cleaned_adjacencies"
+
+[peeling]
+directory = "experiments/03_ancestral_pangenomes/results/mst_peeling"
+
+[multiplicities]
+directory = "experiments/03_ancestral_pangenomes/results/multiplicities"
+
+[steinerization]
+directory = "experiments/03_ancestral_pangenomes/results/steinerization"

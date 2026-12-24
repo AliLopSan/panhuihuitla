@@ -2,10 +2,12 @@
 /// Responsibility: Identify the errors that happen through the pipeline.
 use thiserror::Error;
 
+use crate::configs::ConfigError;
+
 #[derive(Debug, Error)]
 pub enum PipelineError {
-    #[error("Configuration error: {0}")]
-    Configuration(String),
+    #[error(transparent)]
+    Configuration(#[from] ConfigError),
 
     #[error("Preprocessing failed: {0}")]
     Preprocessing(String),
