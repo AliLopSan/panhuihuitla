@@ -1,4 +1,5 @@
 use crate::model::WeightedAdjacencyGraph;
+use fixedbitset::FixedBitSet;
 use std::cell::RefCell;
 use std::rc::{Rc, Weak};
 
@@ -9,6 +10,7 @@ pub struct TreeNode {
     pub parent: Option<Weak<RefCell<TreeNode>>>,
     pub children: Vec<Rc<RefCell<TreeNode>>>,
     pub graph: WeightedAdjacencyGraph,
+    pub adjacency_bits: Option<FixedBitSet>,
 }
 
 impl TreeNode {
@@ -19,6 +21,7 @@ impl TreeNode {
             parent: None,
             children: Vec::new(),
             graph: WeightedAdjacencyGraph::default(),
+            adjacency_bits: None,
         }))
     }
     pub fn with_label(label: impl Into<String>) -> Rc<RefCell<Self>> {
@@ -36,6 +39,12 @@ pub struct Tree {
 }
 
 impl Tree {
+    /// Returns `true` if every node in the tree has at most 2 children.
+    /// An empty tree is vacuously binary.
+    pub fn is_binary(&self) -> bool {
+        self.preorder()
+            .all(|node| node.borrow().children.len() <= 2)
+    }
     /// Constructor accepting a Newick string.
     pub fn parse_newick(newick: &str) -> Result<Self, String> {
         let root = Self::_parse_newick_to_root(newick)?;
