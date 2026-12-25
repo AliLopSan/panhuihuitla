@@ -4,6 +4,7 @@ pub mod datastructures;
 pub mod io;
 pub mod model;
 pub mod peeling;
+pub mod reconstruction;
 pub mod tools;
 pub mod tree;
 

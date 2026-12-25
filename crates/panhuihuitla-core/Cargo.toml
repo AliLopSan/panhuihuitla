@@ -12,6 +12,7 @@ serde.workspace = true
 thiserror.workspace = true
 csv = "1.4.0"
 tempfile = "3.27.0"
+fixedbitset = "0.5"
 
 [lints]
 workspace = true
