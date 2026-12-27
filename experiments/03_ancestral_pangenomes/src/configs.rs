@@ -17,6 +17,7 @@ pub struct ExperimentConfig {
     pub peeling: DirectoryConfig,
     pub multiplicities: DirectoryConfig,
     pub steinerization: DirectoryConfig,
+    pub analysis: AnalysisConfig,
 }
 
 #[derive(Debug, Deserialize)]

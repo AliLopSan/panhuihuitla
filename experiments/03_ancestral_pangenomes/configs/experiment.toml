@@ -28,3 +28,6 @@ directory = "experiments/03_ancestral_pangenomes/results/steinerization"
 
 [tree]
 directory = "data/trees/"
+
+[analysis]
+directory = "experiments/03_ancestral_pangenomes/analysis"

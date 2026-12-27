@@ -1,0 +1,151 @@
+{
+    "organism": "liriodendron",
+    "results": [
+        {
+            "window_size": 2,
+            "number_of_genomes": 4,
+            "pangenome_size": 6239,
+            "core_size": 27,
+            "shell_size": 6212,
+            "genes_per_genome": [
+                3583,
+                3283,
+                431,
+                1885
+            ]
+        },
+        {
+            "window_size": 3,
+            "number_of_genomes": 10,
+            "pangenome_size": 6239,
+            "core_size": 0,
+            "shell_size": 6239,
+            "genes_per_genome": [
+                3575,
+                3371,
+                992,
+                284,
+                421,
+                1437,
+                4005,
+                4567,
+                1636,
+                157
+            ]
+        },
+        {
+            "window_size": 4,
+            "number_of_genomes": 14,
+            "pangenome_size": 6239,
+            "core_size": 0,
+            "shell_size": 6239,
+            "genes_per_genome": [
+                3131,
+                2948,
+                1623,
+                491,
+                229,
+                126,
+                226,
+                746,
+                1583,
+                2996,
+                4644,
+                4925,
+                3983,
+                2058
+            ]
+        },
+        {
+            "window_size": 5,
+            "number_of_genomes": 18,
+            "pangenome_size": 6239,
+            "core_size": 0,
+            "shell_size": 6239,
+            "genes_per_genome": [
+                2703,
+                2530,
+                1909,
+                951,
+                352,
+                207,
+                119,
+                178,
+                625,
+                1347,
+                1960,
+                3221,
+                4833,
+                5200,
+                5110,
+                4176,
+                2115,
+                1064
+            ]
+        },
+        {
+            "window_size": 6,
+            "number_of_genomes": 21,
+            "pangenome_size": 6239,
+            "core_size": 1,
+            "shell_size": 6238,
+            "genes_per_genome": [
+                2361,
+                2248,
+                1875,
+                1134,
+                635,
+                258,
+                210,
+                231,
+                429,
+                831,
+                1342,
+                1953,
+                3014,
+                4069,
+                4822,
+                5121,
+                5147,
+                4315,
+                3800,
+                2374,
+                965
+            ]
+        },
+        {
+            "window_size": 7,
+            "number_of_genomes": 25,
+            "pangenome_size": 6239,
+            "core_size": 0,
+            "shell_size": 6239,
+            "genes_per_genome": [
+                2066,
+                2041,
+                1759,
+                1264,
+                796,
+                489,
+                204,
+                195,
+                241,
+                343,
+                507,
+                677,
+                1117,
+                1992,
+                2771,
+                3145,
+                3539,
+                4263,
+                4835,
+                4748,
+                4658,
+                4746,
+                4712,
+                3885,
+                629
+            ]
+        }
+    ]
+}

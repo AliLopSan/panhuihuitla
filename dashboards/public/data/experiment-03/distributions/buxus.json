@@ -1,0 +1,147 @@
+{
+    "organism": "buxus",
+    "results": [
+        {
+            "window_size": 2,
+            "number_of_genomes": 6,
+            "pangenome_size": 5876,
+            "core_size": 0,
+            "shell_size": 5876,
+            "genes_per_genome": [
+                3330,
+                3132,
+                276,
+                1419,
+                13,
+                3
+            ]
+        },
+        {
+            "window_size": 3,
+            "number_of_genomes": 9,
+            "pangenome_size": 5876,
+            "core_size": 1,
+            "shell_size": 5875,
+            "genes_per_genome": [
+                3497,
+                3355,
+                677,
+                218,
+                219,
+                835,
+                2086,
+                3810,
+                3830
+            ]
+        },
+        {
+            "window_size": 4,
+            "number_of_genomes": 14,
+            "pangenome_size": 5876,
+            "core_size": 0,
+            "shell_size": 5876,
+            "genes_per_genome": [
+                3014,
+                2874,
+                1514,
+                372,
+                188,
+                141,
+                298,
+                473,
+                1561,
+                2363,
+                2784,
+                3450,
+                4154,
+                4054
+            ]
+        },
+        {
+            "window_size": 5,
+            "number_of_genomes": 17,
+            "pangenome_size": 5876,
+            "core_size": 0,
+            "shell_size": 5876,
+            "genes_per_genome": [
+                2564,
+                2439,
+                1807,
+                920,
+                300,
+                298,
+                314,
+                389,
+                951,
+                1468,
+                2056,
+                2322,
+                2306,
+                3818,
+                4497,
+                4467,
+                4525
+            ]
+        },
+        {
+            "window_size": 6,
+            "number_of_genomes": 19,
+            "pangenome_size": 5876,
+            "core_size": 2,
+            "shell_size": 5874,
+            "genes_per_genome": [
+                2257,
+                2111,
+                1814,
+                1084,
+                634,
+                225,
+                219,
+                315,
+                388,
+                647,
+                1441,
+                2354,
+                2800,
+                3428,
+                4701,
+                5035,
+                4630,
+                4627,
+                4636
+            ]
+        },
+        {
+            "window_size": 7,
+            "number_of_genomes": 23,
+            "pangenome_size": 5876,
+            "core_size": 1,
+            "shell_size": 5875,
+            "genes_per_genome": [
+                1943,
+                1885,
+                1732,
+                1252,
+                803,
+                447,
+                178,
+                163,
+                250,
+                334,
+                388,
+                633,
+                1285,
+                2231,
+                2740,
+                3000,
+                3506,
+                4622,
+                5077,
+                4661,
+                4707,
+                4723,
+                4710
+            ]
+        }
+    ]
+}

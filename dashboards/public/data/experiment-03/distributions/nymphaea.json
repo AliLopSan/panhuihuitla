@@ -1,0 +1,143 @@
+{
+    "organism": "nymphaea",
+    "results": [
+        {
+            "window_size": 2,
+            "number_of_genomes": 4,
+            "pangenome_size": 4656,
+            "core_size": 7,
+            "shell_size": 4649,
+            "genes_per_genome": [
+                2605,
+                2542,
+                188,
+                1203
+            ]
+        },
+        {
+            "window_size": 3,
+            "number_of_genomes": 8,
+            "pangenome_size": 4656,
+            "core_size": 1,
+            "shell_size": 4655,
+            "genes_per_genome": [
+                2688,
+                2582,
+                612,
+                322,
+                659,
+                2122,
+                3393,
+                2333
+            ]
+        },
+        {
+            "window_size": 4,
+            "number_of_genomes": 12,
+            "pangenome_size": 4656,
+            "core_size": 0,
+            "shell_size": 4656,
+            "genes_per_genome": [
+                2386,
+                2148,
+                1216,
+                302,
+                188,
+                192,
+                541,
+                1317,
+                2486,
+                3804,
+                3935,
+                2996
+            ]
+        },
+        {
+            "window_size": 5,
+            "number_of_genomes": 16,
+            "pangenome_size": 4656,
+            "core_size": 0,
+            "shell_size": 4656,
+            "genes_per_genome": [
+                2011,
+                1916,
+                1378,
+                709,
+                251,
+                158,
+                98,
+                151,
+                439,
+                1130,
+                1686,
+                2719,
+                3955,
+                4148,
+                4047,
+                3233
+            ]
+        },
+        {
+            "window_size": 6,
+            "number_of_genomes": 20,
+            "pangenome_size": 4656,
+            "core_size": 0,
+            "shell_size": 4656,
+            "genes_per_genome": [
+                1742,
+                1649,
+                1383,
+                848,
+                516,
+                194,
+                139,
+                157,
+                246,
+                365,
+                631,
+                1314,
+                2183,
+                2580,
+                2984,
+                3759,
+                4029,
+                3231,
+                3296,
+                3304
+            ]
+        },
+        {
+            "window_size": 7,
+            "number_of_genomes": 24,
+            "pangenome_size": 4656,
+            "core_size": 0,
+            "shell_size": 4656,
+            "genes_per_genome": [
+                1509,
+                1497,
+                1304,
+                928,
+                611,
+                379,
+                159,
+                136,
+                138,
+                151,
+                221,
+                398,
+                709,
+                1229,
+                1764,
+                2420,
+                2892,
+                3585,
+                3976,
+                4012,
+                4011,
+                3260,
+                3274,
+                2361
+            ]
+        }
+    ]
+}

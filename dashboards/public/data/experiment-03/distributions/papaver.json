@@ -1,0 +1,136 @@
+{
+    "organism": "papaver",
+    "results": [
+        {
+            "window_size": 2,
+            "number_of_genomes": 4,
+            "pangenome_size": 4501,
+            "core_size": 5,
+            "shell_size": 4496,
+            "genes_per_genome": [
+                2540,
+                2210,
+                157,
+                693
+            ]
+        },
+        {
+            "window_size": 3,
+            "number_of_genomes": 8,
+            "pangenome_size": 4501,
+            "core_size": 2,
+            "shell_size": 4499,
+            "genes_per_genome": [
+                2739,
+                2577,
+                394,
+                274,
+                656,
+                3149,
+                3495,
+                223
+            ]
+        },
+        {
+            "window_size": 4,
+            "number_of_genomes": 12,
+            "pangenome_size": 4501,
+            "core_size": 1,
+            "shell_size": 4500,
+            "genes_per_genome": [
+                2371,
+                2189,
+                1145,
+                232,
+                114,
+                86,
+                283,
+                803,
+                1569,
+                3587,
+                3884,
+                3549
+            ]
+        },
+        {
+            "window_size": 5,
+            "number_of_genomes": 14,
+            "pangenome_size": 4501,
+            "core_size": 3,
+            "shell_size": 4498,
+            "genes_per_genome": [
+                1963,
+                1921,
+                1455,
+                670,
+                164,
+                140,
+                313,
+                728,
+                1166,
+                2033,
+                3749,
+                4048,
+                3819,
+                3728
+            ]
+        },
+        {
+            "window_size": 6,
+            "number_of_genomes": 18,
+            "pangenome_size": 4501,
+            "core_size": 2,
+            "shell_size": 4499,
+            "genes_per_genome": [
+                1756,
+                1650,
+                1419,
+                869,
+                459,
+                125,
+                198,
+                422,
+                707,
+                910,
+                1635,
+                3136,
+                3902,
+                3979,
+                3949,
+                3776,
+                2528,
+                429
+            ]
+        },
+        {
+            "window_size": 7,
+            "number_of_genomes": 21,
+            "pangenome_size": 4501,
+            "core_size": 1,
+            "shell_size": 4500,
+            "genes_per_genome": [
+                1543,
+                1465,
+                1343,
+                996,
+                609,
+                330,
+                79,
+                141,
+                341,
+                494,
+                720,
+                906,
+                1462,
+                2888,
+                3579,
+                3925,
+                3915,
+                3923,
+                4049,
+                2594,
+                2519
+            ]
+        }
+    ]
+}
