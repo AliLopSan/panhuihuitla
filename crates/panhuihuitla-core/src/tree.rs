@@ -10,6 +10,8 @@ pub struct TreeNode {
     pub parent: Option<Weak<RefCell<TreeNode>>>,
     pub children: Vec<Rc<RefCell<TreeNode>>>,
     pub graph: WeightedAdjacencyGraph,
+
+    //Adjacencies present in every descendant leaf.
     pub adjacency_bits: Option<FixedBitSet>,
 }
 
@@ -72,15 +74,28 @@ impl Tree {
         result.into_iter()
     }
 
+    // Stack-safe iterative post-order traversal starting at `start`.
+    pub fn postorder_from(
+        &self,
+        start: &Rc<RefCell<TreeNode>>,
+    ) -> impl Iterator<Item = Rc<RefCell<TreeNode>>> {
+        Self::postorder_node(Rc::clone(start))
+    }
+
     /// Stack-safe iterative post-order traversal.
     pub fn postorder(&self) -> impl Iterator<Item = Rc<RefCell<TreeNode>>> {
-        let mut result = Vec::new();
-        let mut stack = Vec::new();
-        let mut visit_stack = Vec::new();
-
-        if let Some(ref root) = self.root {
-            stack.push(Rc::clone(root));
+        match &self.root {
+            Some(root) => Self::postorder_node(Rc::clone(root))
+                .collect::<Vec<_>>()
+                .into_iter(),
+            None => Vec::new().into_iter(),
         }
+    }
+
+    fn postorder_node(start: Rc<RefCell<TreeNode>>) -> std::vec::IntoIter<Rc<RefCell<TreeNode>>> {
+        let mut result = Vec::new();
+        let mut stack = vec![start];
+        let mut visit_stack = Vec::new();
 
         while let Some(node) = stack.pop() {
             let borrow = node.borrow();
