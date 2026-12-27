@@ -27,7 +27,7 @@ fn steinerization_error(context: impl Display, error: impl Display) -> PipelineE
 }
 
 /// Finds all directories named window_* inside the input directory.
-fn find_window_directories(dir: &Path) -> io::Result<Vec<PathBuf>> {
+pub fn find_window_directories(dir: &Path) -> io::Result<Vec<PathBuf>> {
     let mut directories = Vec::new();
 
     for entry in fs::read_dir(dir)? {
@@ -51,7 +51,7 @@ fn find_window_directories(dir: &Path) -> io::Result<Vec<PathBuf>> {
 }
 
 /// Finds all CSV files directly inside a window directory.
-fn find_adjacency_graph_files(dir: &Path) -> io::Result<Vec<PathBuf>> {
+pub fn find_adjacency_graph_files(dir: &Path) -> io::Result<Vec<PathBuf>> {
     let mut files = Vec::new();
 
     for entry in fs::read_dir(dir)? {
@@ -76,7 +76,7 @@ fn find_adjacency_graph_files(dir: &Path) -> io::Result<Vec<PathBuf>> {
 }
 
 /// Extracts the window size from a directory named window_N.
-fn extract_window_size(path: &Path) -> Result<usize, String> {
+pub fn extract_window_size(path: &Path) -> Result<usize, String> {
     let name = path
         .file_name()
         .and_then(|name| name.to_str())
@@ -96,7 +96,7 @@ fn extract_window_size(path: &Path) -> Result<usize, String> {
 }
 
 /// Extracts the organism name from a CSV filename.
-fn extract_organism_name(path: &Path) -> Result<String, String> {
+pub fn extract_organism_name(path: &Path) -> Result<String, String> {
     let name = path
         .file_stem()
         .and_then(|name| name.to_str())
@@ -109,7 +109,7 @@ fn extract_organism_name(path: &Path) -> Result<String, String> {
     Ok(name.to_string())
 }
 
-fn find_tree_file(tree_dir: &Path) -> Result<PathBuf, PipelineError> {
+pub fn find_tree_file(tree_dir: &Path) -> Result<PathBuf, PipelineError> {
     let tree_path = tree_dir.join("tree_3.nwk");
 
     if !tree_path.is_file() {
@@ -122,7 +122,7 @@ fn find_tree_file(tree_dir: &Path) -> Result<PathBuf, PipelineError> {
     Ok(tree_path)
 }
 
-fn read_tree_content(tree_path: &Path) -> Result<String, PipelineError> {
+pub fn read_tree_content(tree_path: &Path) -> Result<String, PipelineError> {
     fs::read_to_string(tree_path).map_err(|error| {
         steinerization_error(
             format!("Could not read Newick tree {}", tree_path.display()),

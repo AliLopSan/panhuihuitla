@@ -9,5 +9,6 @@ pub mod preprocessing;
 
 pub mod steinerization;
 
-// pub mod multiplicities;
+pub mod multiplicities;
+
 // pub mod peeling;
