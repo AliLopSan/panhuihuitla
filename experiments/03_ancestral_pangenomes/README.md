@@ -50,9 +50,7 @@ Given an ancestor and its children, compute the multiplicity of each adjacency u
 
 The operation takes as input the ancestral adjacency information obtained through steinerization and the adjacency information of its children.
 
-The resulting generalized weighted adjacency graph represents the combined adjacency contributions associated with the ancestor and its descendants.
-
-This stage is independent of the steinerization implementation, allowing alternative ancestral inference and multiplicity strategies to be investigated separately.
+The resulting generalized weighted adjacency graph represents the combined adjacency contributions associated with the ancestor and its descendants. Using a postorder traversal we assign multiplicities in the following way: Let $x$ be an internal node with children $u$ and $v$. For every adjacency $(x,y) \in E(x)$ we have $w_x(x,y) = w_u(x,y) + w_v(x,y)$.
 
 **Output:** One generalized weighted adjacency graph per ancestor and window size.
 
@@ -126,14 +124,14 @@ Small synthetic datasets should be used for unit and integration tests before ru
 
 ## Experiment status
 
-- [ ] Directory structure established.
-- [ ] Input data and phylogenetic tree identified.
-- [ ] Adjacency graph preprocessing implemented.
-- [ ] Preprocessing validated.
-- [ ] Phylogenetic filtering implemented.
-- [ ] Multiplicity computation implemented.
-- [ ] MST peeling integrated.
-- [ ] Integration tests completed.
+- [x] Directory structure established.
+- [x] Input data and phylogenetic tree identified.
+- [x] Adjacency graph preprocessing implemented.
+- [x] Preprocessing validated.
+- [x] Phylogenetic filtering implemented.
+- [x] Multiplicity computation implemented.
+- [x] MST peeling integrated.
+- [x] Integration tests completed.
 - [ ] Results analyzed and visualized.
 
 ## Future work
