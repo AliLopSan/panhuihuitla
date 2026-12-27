@@ -10,6 +10,7 @@ use thiserror::Error;
 pub struct ExperimentConfig {
     pub experiment: ExperimentInfo,
     pub inputs: InputConfig,
+    pub tree: DirectoryConfig,
     pub adjacency: AdjacencyConfig,
     pub output: DirectoryConfig,
     pub preprocessing: DirectoryConfig,
@@ -104,6 +105,12 @@ impl ExperimentConfig {
         if self.adjacency.window_sizes.contains(&0) {
             return Err(ConfigError::Invalid(
                 "adjacency window sizes must be greater than zero".to_string(),
+            ));
+        }
+
+        if self.tree.directory.as_os_str().is_empty() {
+            return Err(ConfigError::Invalid(
+                "tree directory cannot be empty".to_string(),
             ));
         }
 

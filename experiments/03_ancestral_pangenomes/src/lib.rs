@@ -6,6 +6,8 @@ pub mod configs;
 pub mod pipeline;
 
 pub mod preprocessing;
-// pub mod steinerization;
+
+pub mod steinerization;
+
 // pub mod multiplicities;
 // pub mod peeling;
