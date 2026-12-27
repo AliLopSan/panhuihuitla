@@ -1,4 +1,5 @@
 /// This struct helps keep track of sorted adjacencies
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct EdgeRow {
     pub source: u32,
@@ -21,6 +22,12 @@ pub struct AdjacencyIndex {
 impl AdjacencyIndex {
     pub fn edges(&self) -> &[(u32, u32)] {
         &self.edges
+    }
+
+    /// Returns the undirected edge associated with a bit position.
+    #[inline]
+    pub fn edge_at(&self, position: usize) -> Option<(u32, u32)> {
+        self.edges.get(position).copied()
     }
 
     #[inline]
