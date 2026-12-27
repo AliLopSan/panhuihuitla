@@ -16,6 +16,7 @@ dependencies = [
 name = "ancestral_pangenomes"
 version = "0.1.0"
 dependencies = [
+ "fixedbitset",
  "indicatif",
  "panhuihuitla-core",
  "serde",
