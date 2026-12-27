@@ -11,4 +11,4 @@ pub mod steinerization;
 
 pub mod multiplicities;
 
-// pub mod peeling;
+pub mod peeling;

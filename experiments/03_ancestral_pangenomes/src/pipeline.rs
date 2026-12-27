@@ -3,6 +3,7 @@ use std::path::Path;
 use crate::configs::ExperimentConfig;
 use crate::error::PipelineError;
 use crate::multiplicities;
+use crate::peeling;
 use crate::preprocessing;
 use crate::steinerization;
 
@@ -12,9 +13,7 @@ pub fn run(config: &ExperimentConfig, project_root: &Path) -> Result<(), Pipelin
     preprocessing::run(config, project_root)?;
     steinerization::run(&config, &project_root)?;
     multiplicities::run(config, project_root)?;
-
-    // Future steps:
-    // peeling::run(config, project_root)?;
+    peeling::run(config, project_root)?;
 
     println!("\nExperiment completed successfully.");
 
