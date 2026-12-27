@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+
+import { useEffect, useRef } from 'react';
 import { animate } from 'animejs';
-import GeneDistribution from './GeneDistribution';
+
 import {
   BarChart,
   Bar,
@@ -9,6 +10,7 @@ import {
   YAxis,
   Tooltip,
   ResponsiveContainer,
+  Cell,
 } from 'recharts';
 
 function renderBarTooltip({ active, payload, label }) {
@@ -32,6 +34,7 @@ function renderBarTooltip({ active, payload, label }) {
       <div style={{ fontSize: '0.85rem', marginBottom: '0.25rem' }}>
         Window size: <strong>{label}</strong>
       </div>
+
       <div
         style={{
           display: 'flex',
@@ -40,7 +43,7 @@ function renderBarTooltip({ active, payload, label }) {
           fontSize: '0.85rem',
         }}
       >
-        <span>constituent genomes:</span>
+        <span>Constituent genomes:</span>
         <span style={{ fontSize: '1.15rem', fontWeight: 700 }}>
           {genomeCount}
         </span>
@@ -49,31 +52,33 @@ function renderBarTooltip({ active, payload, label }) {
   );
 }
 
-function OrganismChart({ organism, results }) {
-  const [selectedWindowSize, setSelectedWindowSize] = useState(null);
+function OrganismChart({
+  organism,
+  results,
+  selectedWindowSize,
+  onSelectWindowSize,
+}) {
   const panelRef = useRef(null);
 
   function handleBarClick(data) {
     if (data && data.payload) {
-      setSelectedWindowSize(data.payload.window_size);
+      onSelectWindowSize(data.payload.window_size);
     }
   }
 
   useEffect(() => {
-    if (selectedWindowSize === null || !panelRef.current) {
-      return;
-    }
+  if (!panelRef.current) return;
 
-    animate(panelRef.current, {
-      opacity: [0, 1],
-      translateY: [12, 0],
-      duration: 350,
-      ease: 'outQuad',
-    });
-  }, [selectedWindowSize]);
+  animate(panelRef.current, {
+    opacity: [0, 1],
+    translateY: [12, 0],
+    duration: 350,
+    ease: 'outQuad',
+  });
+}, [organism]);
 
   return (
-    <article>
+    <article ref={panelRef}>
       <h3
         style={{
           fontSize: '1.4rem',
@@ -102,6 +107,7 @@ function OrganismChart({ organism, results }) {
           />
 
           <YAxis
+            allowDecimals={false}
             label={{
               value: 'Number of genomes',
               angle: -90,
@@ -115,19 +121,28 @@ function OrganismChart({ organism, results }) {
 
           <Bar
             dataKey="number_of_genomes"
-            fill="#299D83"
             cursor="pointer"
             onClick={handleBarClick}
-          />
+          >
+            {results.map((result) => (
+              <Cell
+                key={result.window_size}
+                fill={
+                  result.window_size === selectedWindowSize
+                    ? '#482173'
+                    : '#299D83'
+                }
+              />
+            ))}
+          </Bar>
         </BarChart>
       </ResponsiveContainer>
 
       {selectedWindowSize !== null && (
-        <div ref={panelRef} style={{ marginTop: '1rem' }}>
-          <GeneDistribution
-            organism={organism}
-            windowSize={selectedWindowSize}
-          />
+        <div>
+          <p>
+            Selected window size: <strong>{selectedWindowSize}</strong>
+          </p>
         </div>
       )}
     </article>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { getOrganismFilename } from '../data/organismFiles';
 import {
   BarChart,
   Bar,
@@ -9,36 +10,47 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 
+
 function CountUp({ value }) {
   const safeValue = Number(value) || 0;
-  const [displayValue, setDisplayValue] = useState(0);
+  const [displayValue, setDisplayValue] = useState(safeValue);
 
   useEffect(() => {
     const duration = 700;
-    const steps = 30;
-    const increment = safeValue / steps;
-    let currentStep = 0;
+    let animationFrame;
+    let startTime;
 
-    setDisplayValue(0);
-
-    const timer = setInterval(() => {
-      currentStep += 1;
-
-      if (currentStep >= steps) {
-        setDisplayValue(safeValue);
-        clearInterval(timer);
-      } else {
-        setDisplayValue(
-          Math.min(safeValue, Math.round(increment * currentStep))
-        );
+    function updateCount(timestamp) {
+      if (startTime === undefined) {
+        startTime = timestamp;
       }
-    }, duration / steps);
 
-    return () => clearInterval(timer);
+      const progress = Math.min(
+        (timestamp - startTime) / duration,
+        1
+      );
+
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+      setDisplayValue(
+        Math.round(safeValue * easedProgress)
+      );
+
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(updateCount);
+      }
+    }
+
+    animationFrame = requestAnimationFrame(updateCount);
+
+    return () => {
+      cancelAnimationFrame(animationFrame);
+    };
   }, [safeValue]);
 
   return <>{displayValue.toLocaleString()}</>;
 }
+
 
 function GeneDistribution({ organism, windowSize }) {
   const [organismData, setOrganismData] = useState(null);
@@ -51,12 +63,18 @@ function GeneDistribution({ organism, windowSize }) {
         setIsLoading(true);
         setError(null);
 
+        const filename = getOrganismFilename(organism);
+
+        if (!filename) {
+          throw new Error(`No data file registered for ${organism}`);
+        }
+
         const response = await fetch(
-          `/data/experiment-02/distributions/${organism}.json`
+          `/data/experiment-03/distributions/${filename}.json`
         );
 
         if (!response.ok) {
-          throw new Error(`Could not load ${organism}.json`);
+        throw new Error(`Could not load ${filename}.json`);
         }
 
         const data = await response.json();
@@ -123,16 +141,7 @@ function GeneDistribution({ organism, windowSize }) {
   }
 
   return (
-    <section
-      className="distribution-layout"
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'minmax(190px, 240px) minmax(0, 1fr)',
-        gap: '1.5rem',
-        alignItems: 'start',
-        marginTop: '1rem',
-      }}
-    >
+    <section className="distribution-layout">
       <div
         className="genome-composition"
         style={{
