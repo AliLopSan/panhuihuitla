@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "animejs": "^5.0.1",
+    "papaparse": "^5.7.2",
     "phylotree": "^2.7.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
