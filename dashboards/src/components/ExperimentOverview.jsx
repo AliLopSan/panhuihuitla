@@ -22,7 +22,7 @@ function ExperimentOverview({
         setError(null);
 
         const response = await fetch(
-          '/data/experiment-03/summary.csv'
+          `${import.meta.env.BASE_URL}/data/experiment-03/summary.csv`
         );
 
         if (!response.ok) {

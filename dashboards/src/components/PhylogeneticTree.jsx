@@ -113,7 +113,7 @@ function PhylogeneticTree({ onSelectNode }) {
         setStatus('Loading Newick file...');
         setError(null);
 
-        const response = await fetch('/data/tree_3.nwk');
+        const response = await fetch(`${import.meta.env.BASE_URL}data/tree_3.nwk`);
 
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`);

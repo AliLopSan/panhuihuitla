@@ -70,7 +70,7 @@ function GeneDistribution({ organism, windowSize }) {
         }
 
         const response = await fetch(
-          `/data/experiment-03/distributions/${filename}.json`
+          `${import.meta.env.BASE_URL}/data/experiment-03/distributions/${filename}.json`
         );
 
         if (!response.ok) {
