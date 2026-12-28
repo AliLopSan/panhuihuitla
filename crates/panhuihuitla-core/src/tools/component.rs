@@ -5,7 +5,7 @@ use std::collections::VecDeque;
 pub struct ComponentTopology {
     pub nodes: FxHashSet<u32>,
     pub sub_adj_list: FxHashMap<u32, Vec<(u32, usize)>>,
-    pub sub_adj_matrix: FxHashMap<(u32,u32), usize>
+    pub sub_adj_matrix: FxHashMap<(u32, u32), usize>,
 }
 
 pub struct TopologicalExplorer {
@@ -30,7 +30,7 @@ impl TopologicalExplorer {
         Self {
             adj_list,
             directed,
-            degrees
+            degrees,
         }
     }
     ///  Segments the graph into ccs using BFS.
@@ -63,8 +63,14 @@ impl TopologicalExplorer {
 
                 for &(neighbor, weight) in &neighbors {
                     let edge_key = if !self.directed {
-                        if current < neighbor { (current, neighbor) } else { (neighbor, current) }
-                    } else { (current, neighbor) };
+                        if current < neighbor {
+                            (current, neighbor)
+                        } else {
+                            (neighbor, current)
+                        }
+                    } else {
+                        (current, neighbor)
+                    };
 
                     if visited.insert(neighbor) {
                         queue.push_back(neighbor);
@@ -74,7 +80,7 @@ impl TopologicalExplorer {
             components.push(ComponentTopology {
                 nodes: component_nodes,
                 sub_adj_list,
-                sub_adj_matrix
+                sub_adj_matrix,
             });
         }
         components

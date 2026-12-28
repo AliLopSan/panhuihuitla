@@ -13,6 +13,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "ancestral_pangenomes"
+version = "0.1.0"
+dependencies = [
+ "fixedbitset",
+ "indicatif",
+ "panhuihuitla-core",
+ "serde",
+ "thiserror",
+ "toml",
+]
+
+[[package]]
 name = "bitflags"
 version = "2.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -121,6 +133,12 @@ name = "fastrand"
 version = "2.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
+
+[[package]]
+name = "fixedbitset"
+version = "0.5.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5905ec755cc8386d7928353e4d356d2be3e89e81e5ca01fe630a1ca4d08dc175"
 
 [[package]]
 name = "futures-core"
@@ -243,6 +261,7 @@ name = "panhuihuitla-core"
 version = "0.1.0"
 dependencies = [
  "csv",
+ "fixedbitset",
  "rayon",
  "rustc-hash",
  "serde",

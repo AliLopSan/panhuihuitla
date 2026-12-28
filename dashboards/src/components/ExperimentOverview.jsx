@@ -1,18 +1,28 @@
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Papa from 'papaparse';
 import OrganismChart from './OrganismChart';
+import { normalizeNodeName } from '../data/organismFiles';
 
-function ExperimentOverview() {
+function ExperimentOverview({
+  organism,
+  selectedWindowSize,
+  onSelectWindowSize,
+}) {
+  console.log('[ExperimentOverview] Rendering for:', organism);
   const [summaryData, setSummaryData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  
 
   useEffect(() => {
     async function loadSummary() {
       try {
+        setIsLoading(true);
+        setError(null);
+
         const response = await fetch(
-          '/data/experiment-02/summary.csv'
+          `${import.meta.env.BASE_URL}/data/experiment-03/summary.csv`
         );
 
         if (!response.ok) {
@@ -42,17 +52,6 @@ function ExperimentOverview() {
     loadSummary();
   }, []);
 
-  const organisms = useMemo(() => {
-    return summaryData.reduce((groups, row) => {
-      if (!groups[row.organism]) {
-        groups[row.organism] = [];
-      }
-
-      groups[row.organism].push(row);
-      return groups;
-    }, {});
-  }, [summaryData]);
-
   if (isLoading) {
     return <p>Loading experiment overview...</p>;
   }
@@ -61,22 +60,35 @@ function ExperimentOverview() {
     return <p>Error: {error}</p>;
   }
 
+  const normalizedOrganism = normalizeNodeName(organism);
+
+  const organismResults = summaryData.filter(
+    (row) => normalizeNodeName(row.organism) === normalizedOrganism
+  );
+
+  if (organismResults.length === 0) {
+    return (
+      <section>
+        <h2>Experiment overview: {organism}</h2>
+        <p>No experiment results found for this node.</p>
+      </section>
+    );
+  }
+
   return (
     <section>
-      <h2>Experiment overview</h2>
+      <h2>Experiment overview: {organism}</h2>
 
-      {Object.entries(organisms)
-        .sort(([a], [b]) => a.localeCompare(b))
-        .map(([organism, results]) => (
-          <OrganismChart
-            key={organism}
-            organism={organism}
-            results={results}
-          />
-        ))}
+      <OrganismChart
+        organism={organism}
+        results={organismResults}
+        selectedWindowSize={selectedWindowSize}
+        onSelectWindowSize={onSelectWindowSize}
+      />
     </section>
   );
 }
 
 export default ExperimentOverview;
+
 

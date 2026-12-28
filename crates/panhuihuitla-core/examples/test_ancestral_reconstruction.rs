@@ -5,7 +5,7 @@ use std::path::PathBuf;
 use std::process;
 
 use panhuihuitla_core::algorithm::{AncestralReconstructionRule, MajorityUnitaryRule};
-use panhuihuitla_core::io::unimog::{read_unimog_file, AdjacencyGenome};
+use panhuihuitla_core::io::unimog::{AdjacencyGenome, read_unimog_file};
 use rustc_hash::FxHashMap;
 
 struct GenomeStats {
@@ -125,11 +125,11 @@ fn main() {
     println!("  -> Genome 2 Source: {}", path2.display());
 
     // 1. Read Genomes
-    let genomes1 = read_unimog_file(&path1,2).unwrap_or_else(|err| {
+    let genomes1 = read_unimog_file(&path1, 2).unwrap_or_else(|err| {
         eprintln!("Error reading {}: {err}", path1.display());
         process::exit(1);
     });
-    let genomes2 = read_unimog_file(&path2,2).unwrap_or_else(|err| {
+    let genomes2 = read_unimog_file(&path2, 2).unwrap_or_else(|err| {
         eprintln!("Error reading {}: {err}", path2.display());
         process::exit(1);
     });
@@ -192,12 +192,15 @@ fn main() {
             s.max_weight,
             s.avg_weight
         )
-            .expect("Failed to write CSV row");
+        .expect("Failed to write CSV row");
     }
 
     writer.flush().expect("Failed to flush CSV output");
 
-    println!("  -> Successfully exported stats to: {}", output_csv.display());
+    println!(
+        "  -> Successfully exported stats to: {}",
+        output_csv.display()
+    );
     println!("====================================================");
     println!(
         "{:<25} | {:<6} | {:<6} | {:<10} | {:<8} | {:<8}",

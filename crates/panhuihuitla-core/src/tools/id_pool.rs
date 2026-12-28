@@ -12,7 +12,10 @@ impl GlobalIDPool {
 
     pub fn get_next_id(&mut self) -> u64 {
         let assigned_id = self.current_id;
-        self.current_id += 1;
+        self.current_id = self
+            .current_id
+            .checked_add(1)
+            .expect("Global ID pool exhausted");
         assigned_id
     }
 }

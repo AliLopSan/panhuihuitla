@@ -1,4 +1,3 @@
-
 use std::collections::HashSet;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -60,9 +59,7 @@ pub enum ConfigError {
 }
 
 /// Loads and validates an experiment configuration from a TOML file.
-pub fn load_config<P: AsRef<Path>>(
-    path: P,
-) -> Result<ExperimentConfig, ConfigError> {
+pub fn load_config<P: AsRef<Path>>(path: P) -> Result<ExperimentConfig, ConfigError> {
     let contents = fs::read_to_string(path)?;
     let config: ExperimentConfig = toml::from_str(&contents)?;
 

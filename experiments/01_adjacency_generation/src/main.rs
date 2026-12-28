@@ -1,4 +1,3 @@
-
 mod configs;
 
 use std::fs;
@@ -16,9 +15,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let experiment_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     let project_root = experiment_dir.join("../..");
 
-    let config_path = experiment_dir
-        .join("configs")
-        .join("experiments.toml");
+    let config_path = experiment_dir.join("configs").join("experiments.toml");
 
     let config = load_config(config_path)?;
 
@@ -37,10 +34,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let input_files = find_unimog_files(&input_dir)?;
 
     if input_files.is_empty() {
-        return Err(format!(
-            "No UNIMOG files found in {}",
-            input_dir.display()
-        ).into());
+        return Err(format!("No UNIMOG files found in {}", input_dir.display()).into());
     }
 
     println!("Found {} UNIMOG files.", input_files.len());
@@ -62,10 +56,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let genomes = read_unimog_file(input_path, *window_size)?;
 
             if genomes.is_empty() {
-                return Err(format!(
-                    "No genomes found in {}",
-                    input_path.display()
-                ).into());
+                return Err(format!("No genomes found in {}", input_path.display()).into());
             }
 
             // Combine all genome adjacency graphs into one graph.
@@ -74,7 +65,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             if combined_graph.is_empty() {
                 return Err(format!(
                     "Empty adjacency graph for organism {organism}, window size {window_size}"
-                ).into());
+                )
+                .into());
             }
 
             // Write the combined graph to its organism-specific CSV.
@@ -105,9 +97,7 @@ fn find_unimog_files(dir: &Path) -> io::Result<Vec<PathBuf>> {
         if let Some(filename) = path.file_name().and_then(|name| name.to_str()) {
             let filename_lower = filename.to_ascii_lowercase();
 
-            if filename_lower.ends_with(".unimog")
-                || filename_lower.ends_with(".unimog.txt")
-            {
+            if filename_lower.ends_with(".unimog") || filename_lower.ends_with(".unimog.txt") {
                 files.push(path);
             }
         }
@@ -144,4 +134,3 @@ fn extract_organism_name(path: &Path) -> Result<String, io::Error> {
 
     Ok(filename[..filename.len() - suffix.len()].to_string())
 }
-

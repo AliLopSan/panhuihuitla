@@ -1,0 +1,138 @@
+{
+    "organism": "aristolochia",
+    "results": [
+        {
+            "window_size": 2,
+            "number_of_genomes": 4,
+            "pangenome_size": 5080,
+            "core_size": 4,
+            "shell_size": 5076,
+            "genes_per_genome": [
+                2456,
+                2630,
+                186,
+                286
+            ]
+        },
+        {
+            "window_size": 3,
+            "number_of_genomes": 7,
+            "pangenome_size": 5080,
+            "core_size": 5,
+            "shell_size": 5075,
+            "genes_per_genome": [
+                3175,
+                2990,
+                272,
+                161,
+                1402,
+                3551,
+                2949
+            ]
+        },
+        {
+            "window_size": 4,
+            "number_of_genomes": 12,
+            "pangenome_size": 5080,
+            "core_size": 0,
+            "shell_size": 5080,
+            "genes_per_genome": [
+                2724,
+                2544,
+                1300,
+                129,
+                166,
+                1084,
+                1964,
+                3387,
+                3316,
+                3058,
+                1755,
+                19
+            ]
+        },
+        {
+            "window_size": 5,
+            "number_of_genomes": 15,
+            "pangenome_size": 5080,
+            "core_size": 1,
+            "shell_size": 5079,
+            "genes_per_genome": [
+                2257,
+                2259,
+                1573,
+                764,
+                140,
+                99,
+                295,
+                1230,
+                1889,
+                2277,
+                3375,
+                3281,
+                3275,
+                3375,
+                2037
+            ]
+        },
+        {
+            "window_size": 6,
+            "number_of_genomes": 19,
+            "pangenome_size": 5080,
+            "core_size": 0,
+            "shell_size": 5080,
+            "genes_per_genome": [
+                2003,
+                1850,
+                1565,
+                1010,
+                564,
+                95,
+                86,
+                147,
+                483,
+                1648,
+                2530,
+                3754,
+                3991,
+                4048,
+                3184,
+                3301,
+                2049,
+                2197,
+                74
+            ]
+        },
+        {
+            "window_size": 7,
+            "number_of_genomes": 22,
+            "pangenome_size": 5080,
+            "core_size": 0,
+            "shell_size": 5080,
+            "genes_per_genome": [
+                1733,
+                1687,
+                1489,
+                1121,
+                702,
+                427,
+                82,
+                100,
+                180,
+                459,
+                899,
+                1815,
+                2618,
+                3750,
+                4093,
+                4048,
+                4019,
+                3388,
+                3501,
+                2228,
+                2286,
+                92
+            ]
+        }
+    ]
+}

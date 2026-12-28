@@ -1,6 +1,7 @@
+use crate::model::WeightedAdjacencyGraph;
+use fixedbitset::FixedBitSet;
 use std::cell::RefCell;
 use std::rc::{Rc, Weak};
-use crate::model::WeightedAdjacencyGraph;
 
 #[derive(Debug, Clone)]
 pub struct TreeNode {
@@ -9,6 +10,9 @@ pub struct TreeNode {
     pub parent: Option<Weak<RefCell<TreeNode>>>,
     pub children: Vec<Rc<RefCell<TreeNode>>>,
     pub graph: WeightedAdjacencyGraph,
+
+    //Adjacencies present in every descendant leaf.
+    pub adjacency_bits: Option<FixedBitSet>,
 }
 
 impl TreeNode {
@@ -19,6 +23,7 @@ impl TreeNode {
             parent: None,
             children: Vec::new(),
             graph: WeightedAdjacencyGraph::default(),
+            adjacency_bits: None,
         }))
     }
     pub fn with_label(label: impl Into<String>) -> Rc<RefCell<Self>> {
@@ -36,6 +41,12 @@ pub struct Tree {
 }
 
 impl Tree {
+    /// Returns `true` if every node in the tree has at most 2 children.
+    /// An empty tree is vacuously binary.
+    pub fn is_binary(&self) -> bool {
+        self.preorder()
+            .all(|node| node.borrow().children.len() <= 2)
+    }
     /// Constructor accepting a Newick string.
     pub fn parse_newick(newick: &str) -> Result<Self, String> {
         let root = Self::_parse_newick_to_root(newick)?;
@@ -63,15 +74,28 @@ impl Tree {
         result.into_iter()
     }
 
+    // Stack-safe iterative post-order traversal starting at `start`.
+    pub fn postorder_from(
+        &self,
+        start: &Rc<RefCell<TreeNode>>,
+    ) -> impl Iterator<Item = Rc<RefCell<TreeNode>>> {
+        Self::postorder_node(Rc::clone(start))
+    }
+
     /// Stack-safe iterative post-order traversal.
     pub fn postorder(&self) -> impl Iterator<Item = Rc<RefCell<TreeNode>>> {
-        let mut result = Vec::new();
-        let mut stack = Vec::new();
-        let mut visit_stack = Vec::new();
-
-        if let Some(ref root) = self.root {
-            stack.push(Rc::clone(root));
+        match &self.root {
+            Some(root) => Self::postorder_node(Rc::clone(root))
+                .collect::<Vec<_>>()
+                .into_iter(),
+            None => Vec::new().into_iter(),
         }
+    }
+
+    fn postorder_node(start: Rc<RefCell<TreeNode>>) -> std::vec::IntoIter<Rc<RefCell<TreeNode>>> {
+        let mut result = Vec::new();
+        let mut stack = vec![start];
+        let mut visit_stack = Vec::new();
 
         while let Some(node) = stack.pop() {
             let borrow = node.borrow();
@@ -142,7 +166,11 @@ impl Tree {
             if trimmed.starts_with('(') {
                 end = match trimmed.rfind(')') {
                     Some(idx) => idx as isize,
-                    None => return Err(format!("Invalid Newick string (missing closing ')'): {trimmed}")),
+                    None => {
+                        return Err(format!(
+                            "Invalid Newick string (missing closing ')'): {trimmed}"
+                        ));
+                    }
                 };
                 let inner = &trimmed[1..end as usize];
                 Self::_parse_subtree(&child_node, inner)?;
@@ -153,9 +181,10 @@ impl Tree {
 
             if let Some(colon_idx) = label_part.rfind(':') {
                 let (lbl, dist_str) = label_part.split_at(colon_idx);
-                let dist_val = dist_str[1..].trim().parse::<f64>().map_err(|_| {
-                    format!("Invalid distance in Newick string: {dist_str}")
-                })?;
+                let dist_val = dist_str[1..]
+                    .trim()
+                    .parse::<f64>()
+                    .map_err(|_| format!("Invalid distance in Newick string: {dist_str}"))?;
                 child_node.borrow_mut().dist = Some(dist_val);
                 label_part = lbl.trim();
             }
@@ -192,8 +221,6 @@ impl Tree {
         children.push(current);
         Ok(children)
     }
-
-    
 }
 
 #[cfg(test)]
@@ -205,7 +232,10 @@ mod tests {
         let newick = "(Man:0.1,Chimp:0.2,(Dog:0.3,Cat:0.4)Ancestor:0.05)Root;";
         let tree = Tree::parse_newick(newick).expect("Should parse Newick");
 
-        assert_eq!(tree.root.as_ref().unwrap().borrow().label.as_deref(), Some("Root"));
+        assert_eq!(
+            tree.root.as_ref().unwrap().borrow().label.as_deref(),
+            Some("Root")
+        );
         let leaves: Vec<String> = tree
             .leaves()
             .map(|n| n.borrow().label.clone().unwrap())

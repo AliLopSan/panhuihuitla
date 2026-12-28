@@ -1,4 +1,3 @@
-
 use std::fs::File;
 use std::io::BufReader;
 use std::path::Path;
@@ -52,14 +51,12 @@ pub fn read_adjacency_graph<P: AsRef<Path>>(
 
         let source_gene = parse_gene_id(record.get(0).unwrap(), row, "source")?;
         let target_gene = parse_gene_id(record.get(1).unwrap(), row, "target")?;
-        let weight = record
-            .get(2)
-            .unwrap()
-            .parse::<u32>()
-            .map_err(|_| AdjacencyGraphIoError::InvalidRow {
+        let weight = record.get(2).unwrap().parse::<u32>().map_err(|_| {
+            AdjacencyGraphIoError::InvalidRow {
                 row,
                 reason: "invalid weight".to_string(),
-            })?;
+            }
+        })?;
 
         if source_gene >= target_gene {
             return Err(AdjacencyGraphIoError::InvalidEdge {
@@ -69,10 +66,7 @@ pub fn read_adjacency_graph<P: AsRef<Path>>(
             });
         }
 
-        if graph
-            .insert((source_gene, target_gene), weight)
-            .is_some()
-        {
+        if graph.insert((source_gene, target_gene), weight).is_some() {
             return Err(AdjacencyGraphIoError::DuplicateEdge {
                 row,
                 source_gene: source_gene,
@@ -84,11 +78,7 @@ pub fn read_adjacency_graph<P: AsRef<Path>>(
     Ok(graph)
 }
 
-fn parse_gene_id(
-    value: &str,
-    row: usize,
-    column: &str,
-) -> Result<u32, AdjacencyGraphIoError> {
+fn parse_gene_id(value: &str, row: usize, column: &str) -> Result<u32, AdjacencyGraphIoError> {
     value
         .parse::<u32>()
         .map_err(|_| AdjacencyGraphIoError::InvalidRow {
@@ -110,14 +100,9 @@ mod tests {
 
         fs::write(
             &path,
-            concat!(
-            "source,target,weight\n",
-            "1,2,7\n",
-            "1,3,5\n",
-            "3,4,2\n",
-            ),
+            concat!("source,target,weight\n", "1,2,7\n", "1,3,5\n", "3,4,2\n",),
         )
-            .unwrap();
+        .unwrap();
 
         let graph = read_adjacency_graph(&path).unwrap();
 
@@ -170,11 +155,7 @@ mod tests {
         let directory = tempdir().unwrap();
         let path = directory.path().join("invalid.csv");
 
-        fs::write(
-            &path,
-            "source,target,weight\nabc,2,5\n",
-        )
-            .unwrap();
+        fs::write(&path, "source,target,weight\nabc,2,5\n").unwrap();
 
         assert!(matches!(
             read_adjacency_graph(&path),
@@ -187,11 +168,7 @@ mod tests {
         let directory = tempdir().unwrap();
         let path = directory.path().join("invalid.csv");
 
-        fs::write(
-            &path,
-            "source,target,weight\n1,2,heavy\n",
-        )
-            .unwrap();
+        fs::write(&path, "source,target,weight\n1,2,heavy\n").unwrap();
 
         assert!(matches!(
             read_adjacency_graph(&path),
@@ -204,11 +181,7 @@ mod tests {
         let directory = tempdir().unwrap();
         let path = directory.path().join("invalid.csv");
 
-        fs::write(
-            &path,
-            "source,target,weight\n4,1,3\n",
-        )
-            .unwrap();
+        fs::write(&path, "source,target,weight\n4,1,3\n").unwrap();
 
         assert!(matches!(
             read_adjacency_graph(&path),
@@ -227,13 +200,9 @@ mod tests {
 
         fs::write(
             &path,
-            concat!(
-            "source,target,weight\n",
-            "1,2,3\n",
-            "1,2,5\n",
-            ),
+            concat!("source,target,weight\n", "1,2,3\n", "1,2,5\n",),
         )
-            .unwrap();
+        .unwrap();
 
         assert!(matches!(
             read_adjacency_graph(&path),

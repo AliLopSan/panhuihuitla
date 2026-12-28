@@ -1,6 +1,5 @@
-
-use std::collections::BinaryHeap;
 use rustc_hash::{FxHashMap, FxHashSet};
+use std::collections::BinaryHeap;
 
 use crate::peeling::mst::tree::Mst;
 
@@ -11,7 +10,6 @@ impl MstAssignment {
         adj_list: &FxHashMap<u32, Vec<(u32, usize)>>,
         start_node: Option<u32>,
     ) -> Result<Mst, String> {
-
         if adj_list.is_empty() {
             return Err("Cannot build MST from an empty adjacency list".into());
         }
@@ -28,24 +26,16 @@ impl MstAssignment {
 
         let mut visited: FxHashSet<u32> = FxHashSet::default();
 
-        let mut node_cache: FxHashMap<u32, usize> =
-            FxHashMap::default();
+        let mut node_cache: FxHashMap<u32, usize> = FxHashMap::default();
 
-        let mut pq: BinaryHeap<(usize, u32, u32)> =
-            BinaryHeap::new();
+        let mut pq: BinaryHeap<(usize, u32, u32)> = BinaryHeap::new();
 
         visited.insert(start);
         node_cache.insert(start, mst.root);
 
-        Self::add_edges(
-            &mut pq,
-            start,
-            adj_list,
-            &visited,
-        );
+        Self::add_edges(&mut pq, start, adj_list, &visited);
 
         while let Some((weight, u, v)) = pq.pop() {
-
             if visited.contains(&v) {
                 continue;
             }
@@ -54,21 +44,12 @@ impl MstAssignment {
                 .get(&u)
                 .ok_or_else(|| format!("Parent {u} not found"))?;
 
-            let child_idx = mst.add_child(
-                parent_idx,
-                v,
-                weight,
-            );
+            let child_idx = mst.add_child(parent_idx, v, weight);
 
             visited.insert(v);
             node_cache.insert(v, child_idx);
 
-            Self::add_edges(
-                &mut pq,
-                v,
-                adj_list,
-                &visited,
-            );
+            Self::add_edges(&mut pq, v, adj_list, &visited);
         }
 
         if visited.len() != adj_list.len() {
@@ -97,7 +78,6 @@ impl MstAssignment {
         }
     }
 }
-
 
 #[cfg(test)]
 mod tests {
@@ -133,7 +113,8 @@ mod tests {
 
         assert_eq!(mst.len(), 4);
 
-        let total_weight: usize = mst.nodes
+        let total_weight: usize = mst
+            .nodes
             .iter()
             .filter_map(|node| node.parent_edge_weight)
             .sum();

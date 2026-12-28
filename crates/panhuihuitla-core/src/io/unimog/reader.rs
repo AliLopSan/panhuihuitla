@@ -1,7 +1,7 @@
+use std::collections::HashSet;
 use std::fs::File;
 use std::io::{self, BufRead, BufReader};
 use std::path::Path;
-use std::collections::HashSet;
 
 use crate::model::{IntegrityError, WeightedAdjacencyGraph};
 
@@ -9,6 +9,12 @@ use crate::model::{IntegrityError, WeightedAdjacencyGraph};
 pub struct AdjacencyGenome {
     pub genome_id: String,
     pub graph: WeightedAdjacencyGraph,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AdjacencyWeighting {
+    PerWindow,
+    OncePerGenome,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -48,19 +54,49 @@ pub enum UnimogError {
 ///
 /// Each sliding window contributes at most one increment to each
 /// undirected edge, even if a gene occurs multiple times in the window.
+/// Adds weighted generalized adjacencies from a chromosome sequence.
 pub fn accumulate_generalized_adjacencies(
     seq: &[u32],
     graph: &mut WeightedAdjacencyGraph,
     window_size: usize,
 ) -> Result<(), UnimogError> {
+    accumulate_generalized_adjacencies_with_weighting(
+        seq,
+        graph,
+        window_size,
+        AdjacencyWeighting::PerWindow,
+    )
+}
+
+/// Adds each generalized adjacency at most once per genome.
+///
+/// The graph must be shared across all chromosomes belonging to the
+/// same genome and reset when a new genome is encountered.
+pub fn accumulate_generalized_adjacencies_once_per_genome(
+    seq: &[u32],
+    graph: &mut WeightedAdjacencyGraph,
+    window_size: usize,
+) -> Result<(), UnimogError> {
+    accumulate_generalized_adjacencies_with_weighting(
+        seq,
+        graph,
+        window_size,
+        AdjacencyWeighting::OncePerGenome,
+    )
+}
+
+/// Shared implementation for generalized adjacency accumulation.
+fn accumulate_generalized_adjacencies_with_weighting(
+    seq: &[u32],
+    graph: &mut WeightedAdjacencyGraph,
+    window_size: usize,
+    weighting: AdjacencyWeighting,
+) -> Result<(), UnimogError> {
     if window_size < 2 {
-        return Err(UnimogError::InvalidWindowSize {
-            size: window_size,
-        });
+        return Err(UnimogError::InvalidWindowSize { size: window_size });
     }
 
     for window in seq.windows(window_size) {
-        // Keep only the first occurrence of each gene in this window.
         let mut seen = HashSet::with_capacity(window.len());
 
         let unique_genes: Vec<u32> = window
@@ -69,7 +105,6 @@ pub fn accumulate_generalized_adjacencies(
             .filter(|gene| seen.insert(*gene))
             .collect();
 
-        // Generate all distinct undirected gene pairs.
         for i in 0..unique_genes.len() {
             for j in (i + 1)..unique_genes.len() {
                 let u = unique_genes[i];
@@ -77,7 +112,14 @@ pub fn accumulate_generalized_adjacencies(
 
                 let edge = if u < v { (u, v) } else { (v, u) };
 
-                *graph.entry(edge).or_insert(0) += 1;
+                match weighting {
+                    AdjacencyWeighting::PerWindow => {
+                        *graph.entry(edge).or_insert(0) += 1;
+                    }
+                    AdjacencyWeighting::OncePerGenome => {
+                        graph.entry(edge).or_insert(1);
+                    }
+                }
             }
         }
     }
@@ -86,15 +128,25 @@ pub fn accumulate_generalized_adjacencies(
 }
 
 /// /// Reads a .unimog file and builds generalized adjacency genomes.
- pub fn read_unimog_file<P: AsRef<Path>>(
-     path: P,
-     window_size: usize,
- ) -> Result<Vec<AdjacencyGenome>, UnimogError> {
-     let file = File::open(path)?;
-     let reader = BufReader::new(file);
+pub fn read_unimog_file<P: AsRef<Path>>(
+    path: P,
+    window_size: usize,
+) -> Result<Vec<AdjacencyGenome>, UnimogError> {
+    let file = File::open(path)?;
+    let reader = BufReader::new(file);
 
-     parse_unimog_reader(reader, window_size)
- }
+    parse_unimog_reader(reader, window_size)
+}
+/// Reads a .unimog file, every genome contributes 1 to adjacencies
+pub fn read_unimog_file_once_per_genome<P: AsRef<Path>>(
+    path: P,
+    window_size: usize,
+) -> Result<Vec<AdjacencyGenome>, UnimogError> {
+    let file = File::open(path)?;
+    let reader = BufReader::new(file);
+
+    parse_unimog_reader_once_per_genome(reader, window_size)
+}
 
 /// Parses a single chromosome segment ending in `|` or `)`.
 fn parse_chromosome_segment(segment: &str, line_num: usize) -> Result<Vec<u32>, UnimogError> {
@@ -134,15 +186,28 @@ fn parse_unsigned_marker(token: &str, line: usize) -> Result<u32, UnimogError> {
     Ok(val)
 }
 
-/// Parses a UNIMOG file into a vector of weighted adjacency genomes.
 pub fn parse_unimog_reader<R: BufRead>(
     reader: R,
     window_size: usize,
 ) -> Result<Vec<AdjacencyGenome>, UnimogError> {
+    parse_unimog_reader_with_weighting(reader, window_size, AdjacencyWeighting::PerWindow)
+}
+
+pub fn parse_unimog_reader_once_per_genome<R: BufRead>(
+    reader: R,
+    window_size: usize,
+) -> Result<Vec<AdjacencyGenome>, UnimogError> {
+    parse_unimog_reader_with_weighting(reader, window_size, AdjacencyWeighting::OncePerGenome)
+}
+
+/// Parses a UNIMOG file into a vector of weighted adjacency genomes.
+pub fn parse_unimog_reader_with_weighting<R: BufRead>(
+    reader: R,
+    window_size: usize,
+    weighting: AdjacencyWeighting,
+) -> Result<Vec<AdjacencyGenome>, UnimogError> {
     if window_size < 2 {
-        return Err(UnimogError::InvalidWindowSize {
-            size: window_size,
-        });
+        return Err(UnimogError::InvalidWindowSize { size: window_size });
     }
 
     let mut results = Vec::new();
@@ -194,10 +259,11 @@ pub fn parse_unimog_reader<R: BufRead>(
             let seq = parse_chromosome_segment(segment, line_num)?;
 
             // Accumulate weighted adjacencies using sliding window of size n
-            accumulate_generalized_adjacencies(
+            accumulate_generalized_adjacencies_with_weighting(
                 &seq,
                 &mut current_graph,
                 window_size,
+                weighting,
             )?;
         }
     }
@@ -230,7 +296,6 @@ mod tests {
 
         assert_eq!(graph, expected);
 
-
         assert_eq!(graph, expected);
     }
 
@@ -247,7 +312,6 @@ mod tests {
         expected.insert((2_u32, 3_u32), 2_u32);
         expected.insert((2_u32, 4_u32), 1_u32);
         expected.insert((3_u32, 4_u32), 1_u32);
-
 
         assert_eq!(graph, expected);
     }
@@ -286,5 +350,44 @@ mod tests {
         accumulate_generalized_adjacencies(&seq, &mut graph, 3).unwrap();
 
         assert!(graph.is_empty());
+    }
+
+    #[test]
+    fn adjacency_contributes_once_per_genome() {
+        let mut graph = WeightedAdjacencyGraph::default();
+
+        // Same adjacency appears in multiple windows.
+        let seq = vec![1, 2, 3, 1, 2, 4];
+
+        accumulate_generalized_adjacencies_once_per_genome(&seq, &mut graph, 2).unwrap();
+
+        assert_eq!(graph.get(&(1, 2)), Some(&1));
+    }
+
+    #[test]
+    fn adjacency_contributes_once_across_chromosomes() {
+        let mut graph = WeightedAdjacencyGraph::default();
+
+        // Simulate two chromosomes belonging to the same genome.
+        accumulate_generalized_adjacencies_once_per_genome(&[1, 2, 3], &mut graph, 2).unwrap();
+
+        accumulate_generalized_adjacencies_once_per_genome(&[1, 2, 4], &mut graph, 2).unwrap();
+
+        assert_eq!(graph.get(&(1, 2)), Some(&1));
+        assert_eq!(graph.get(&(2, 3)), Some(&1));
+        assert_eq!(graph.get(&(2, 4)), Some(&1));
+    }
+
+    #[test]
+    fn different_genomes_contribute_independently() {
+        let mut genome_a = WeightedAdjacencyGraph::default();
+        let mut genome_b = WeightedAdjacencyGraph::default();
+
+        accumulate_generalized_adjacencies_once_per_genome(&[1, 2, 3], &mut genome_a, 2).unwrap();
+
+        accumulate_generalized_adjacencies_once_per_genome(&[1, 2, 4], &mut genome_b, 2).unwrap();
+
+        assert_eq!(genome_a.get(&(1, 2)), Some(&1));
+        assert_eq!(genome_b.get(&(1, 2)), Some(&1));
     }
 }

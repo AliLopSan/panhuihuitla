@@ -1,11 +1,10 @@
+use crate::model::{IntegrityError, WeightedAdjacencyGraph};
 use std::fs::File;
 use std::io::{self, BufRead, BufReader, BufWriter, Write};
 use std::path::Path;
-use crate::model::{IntegrityError, WeightedAdjacencyGraph};
 
 use crate::datastructures::genome::Genome;
 use crate::datastructures::pangenome::Pangenome;
-
 
 #[derive(Debug, thiserror::Error)]
 pub enum UnimogError {
@@ -56,14 +55,8 @@ pub fn write_unimog_writer<W: Write>(
     mut writer: W,
     pangenome: &Pangenome,
 ) -> Result<(), UnimogError> {
-
     for genome in pangenome.genomes() {
-
-        let label = format!(
-            "{}_{}",
-            pangenome.id(),
-            genome.genome_id
-        );
+        let label = format!("{}_{}", pangenome.id(), genome.genome_id);
 
         writeln!(writer, ">{label}")?;
 
@@ -87,10 +80,7 @@ pub fn write_unimog_writer<W: Write>(
     Ok(())
 }
 
-fn get_genome_path_sequences(
-    genome: &Genome,
-) -> Result<Vec<Vec<u32>>, UnimogError> {
-
+fn get_genome_path_sequences(genome: &Genome) -> Result<Vec<Vec<u32>>, UnimogError> {
     let mut sequences = Vec::new();
     let mut visited = rustc_hash::FxHashSet::default();
 
@@ -113,8 +103,7 @@ fn get_genome_path_sequences(
 
     // Recover any remaining genes.
     // These should be isolated nodes not registered in heads.
-    let mut remaining_genes: Vec<u32> =
-        genome.gene_set.iter().copied().collect();
+    let mut remaining_genes: Vec<u32> = genome.gene_set.iter().copied().collect();
 
     remaining_genes.sort_unstable();
 
@@ -149,14 +138,10 @@ mod tests {
 
         let mut output = Vec::new();
 
-        write_unimog_writer(&mut output, &pan)
-            .expect("Writing should succeed");
+        write_unimog_writer(&mut output, &pan).expect("Writing should succeed");
 
         let output = String::from_utf8(output).unwrap();
 
-        assert_eq!(
-            output,
-            ">P1_1\n 1 2 3 | 5 6 | 9 |\n"
-        );
+        assert_eq!(output, ">P1_1\n 1 2 3 | 5 6 | 9 |\n");
     }
 }

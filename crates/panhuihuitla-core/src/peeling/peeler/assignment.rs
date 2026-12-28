@@ -1,14 +1,7 @@
 use rustc_hash::{FxHashMap, FxHashSet};
 
-use crate::datastructures::{
-    Genome,
-    Pangenome,
-    WeightedAdjacencyGraph,
-};
-use crate::peeling::{
-    Mst,
-    MstAssignment,
-};
+use crate::datastructures::{Genome, Pangenome, WeightedAdjacencyGraph};
+use crate::peeling::{Mst, MstAssignment};
 
 use crate::tools::GlobalIDPool;
 
@@ -21,9 +14,7 @@ pub struct PeelingResult {
 }
 
 // Temp adj list specially built for this project.
-pub fn build_adjacency_list(
-    graph: &WeightedAdjacencyGraph,
-) -> WeightedAdjacencyList {
+pub fn build_adjacency_list(graph: &WeightedAdjacencyGraph) -> WeightedAdjacencyList {
     let mut adjacency_list = WeightedAdjacencyList::default();
 
     for (&(u, v), &weight) in graph {
@@ -46,9 +37,7 @@ pub fn build_adjacency_list(
     adjacency_list
 }
 
-fn extract_components(
-    adjacency_list: &WeightedAdjacencyList,
-) -> Vec<FxHashSet<u32>> {
+fn extract_components(adjacency_list: &WeightedAdjacencyList) -> Vec<FxHashSet<u32>> {
     let mut visited = FxHashSet::default();
     let mut components = Vec::new();
 
@@ -80,13 +69,9 @@ fn extract_components(
     components
 }
 
-fn peel_mst(
-    mst: &Mst,
-    residuals: &mut WeightedAdjacencyGraph,
-) -> Vec<Vec<u32>> {
+fn peel_mst(mst: &Mst, residuals: &mut WeightedAdjacencyGraph) -> Vec<Vec<u32>> {
     // Each MST node stores the paths produced by its subtree.
-    let mut paths_by_node: Vec<Vec<Vec<u32>>> =
-        vec![Vec::new(); mst.len()];
+    let mut paths_by_node: Vec<Vec<Vec<u32>>> = vec![Vec::new(); mst.len()];
 
     // Process children before parents.
     for node_idx in mst.postorder() {
@@ -110,8 +95,7 @@ fn peel_mst(
             };
 
             // Take ownership of the child's paths.
-            let child_paths =
-                std::mem::take(&mut paths_by_node[child_idx]);
+            let child_paths = std::mem::take(&mut paths_by_node[child_idx]);
 
             for mut path in child_paths {
                 // Extend the path if this edge still has
@@ -136,10 +120,7 @@ fn peel_mst(
     std::mem::take(&mut paths_by_node[mst.root])
 }
 
-fn try_add_path_to_genome(
-    genome: &mut Genome,
-    path: &[u32],
-) -> bool {
+fn try_add_path_to_genome(genome: &mut Genome, path: &[u32]) -> bool {
     if path.is_empty() {
         return false;
     }
@@ -227,10 +208,7 @@ fn assign_paths_to_genomes(
             };
 
             if !success {
-                return Err(format!(
-                    "Could not create a genome from path {:?}",
-                    path
-                ));
+                return Err(format!("Could not create a genome from path {:?}", path));
             }
 
             genomes.push(genome);
@@ -254,16 +232,9 @@ fn compute_component_genomes(
     // Assign paths to genomes.
     let mut genomes = Vec::new();
 
-    assign_paths_to_genomes(
-        paths,
-        &mut genomes,
-        id_pool,
-    )?;
+    assign_paths_to_genomes(paths, &mut genomes, id_pool)?;
 
-    Ok(PeelingResult {
-        genomes,
-        residuals,
-    })
+    Ok(PeelingResult { genomes, residuals })
 }
 
 #[derive(Debug)]
@@ -311,16 +282,12 @@ fn extract_component_adjacency_list(
     result
 }
 
-fn merge_genomes(
-    target: &mut Genome,
-    source: &Genome,
-) -> Result<(), String> {
+fn merge_genomes(target: &mut Genome, source: &Genome) -> Result<(), String> {
     // Components should contain disjoint gene sets.
     if !target.gene_set.is_disjoint(&source.gene_set) {
         return Err(format!(
             "Cannot merge genome {} into {}: gene sets overlap",
-            source.genome_id,
-            target.genome_id
+            source.genome_id, target.genome_id
         ));
     }
 
@@ -329,16 +296,12 @@ fn merge_genomes(
     heads.sort_unstable();
 
     for head_gene in heads {
-        let node_id = *source
-            .gene_to_id
-            .get(&head_gene)
-            .ok_or_else(|| {
-                format!(
-                    "Missing node ID for gene {} in genome {}",
-                    head_gene,
-                    source.genome_id
-                )
-            })?;
+        let node_id = *source.gene_to_id.get(&head_gene).ok_or_else(|| {
+            format!(
+                "Missing node ID for gene {} in genome {}",
+                head_gene, source.genome_id
+            )
+        })?;
 
         let path = source.get_path_from_node(node_id);
         let sequence = path.get_sequence(&source.nodes);
@@ -352,9 +315,7 @@ fn merge_genomes(
         if !success {
             return Err(format!(
                 "Failed to merge path {:?} from genome {} into genome {}",
-                sequence,
-                source.genome_id,
-                target.genome_id
+                sequence, source.genome_id, target.genome_id
             ));
         }
     }
@@ -362,9 +323,7 @@ fn merge_genomes(
     Ok(())
 }
 
-fn merge_component_genomes(
-    component_genomes: Vec<Vec<Genome>>,
-) -> Result<Vec<Genome>, String> {
+fn merge_component_genomes(component_genomes: Vec<Vec<Genome>>) -> Result<Vec<Genome>, String> {
     if component_genomes.is_empty() {
         return Ok(Vec::new());
     }
@@ -385,10 +344,7 @@ fn merge_component_genomes(
     // of the base component.
     for component in components {
         if component.len() > final_genomes.len() {
-            return Err(
-                "Component has more genomes than the selected base component"
-                    .to_string()
-            );
+            return Err("Component has more genomes than the selected base component".to_string());
         }
 
         for (idx, source) in component.iter().enumerate() {
@@ -419,9 +375,8 @@ pub fn assign_genomes(
         // Nothing to do here: component is a set.
     }
 
-    components.sort_unstable_by_key(|component| {
-        component.iter().copied().min().unwrap_or(u32::MAX)
-    });
+    components
+        .sort_unstable_by_key(|component| component.iter().copied().min().unwrap_or(u32::MAX));
 
     let mut component_genomes = Vec::with_capacity(components.len());
 
@@ -429,11 +384,9 @@ pub fn assign_genomes(
 
     // 3. Process each connected component.
     for component in &components {
-        let component_adjacency =
-            extract_component_adjacency_list(&adjacency_list, component);
+        let component_adjacency = extract_component_adjacency_list(&adjacency_list, component);
 
-        let component_graph =
-            extract_component_graph(graph, component);
+        let component_graph = extract_component_graph(graph, component);
 
         // Choose a deterministic starting gene.
         let start_gene = component
@@ -443,17 +396,10 @@ pub fn assign_genomes(
             .ok_or_else(|| "Encountered an empty component".to_string())?;
 
         // Build maximum spanning tree.
-        let mst = MstAssignment::build_mst(
-            &component_adjacency,
-            Some(start_gene),
-        )?;
+        let mst = MstAssignment::build_mst(&component_adjacency, Some(start_gene))?;
 
         // Peel the MST and assign its paths.
-        let result = compute_component_genomes(
-            &mst,
-            &component_graph,
-            id_pool,
-        )?;
+        let result = compute_component_genomes(&mst, &component_graph, id_pool)?;
 
         // Collect component residuals.
         global_residuals.extend(result.residuals);
@@ -477,18 +423,12 @@ pub fn assign_genomes(
     })
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::peeling::mst::tree::Mst;
 
-    fn add_child(
-        mst: &mut Mst,
-        parent: usize,
-        gene_id: u32,
-        weight: usize,
-    ) -> usize {
+    fn add_child(mst: &mut Mst, parent: usize, gene_id: u32, weight: usize) -> usize {
         mst.add_child(parent, gene_id, weight)
     }
 
@@ -552,13 +492,7 @@ mod tests {
 
         let paths = peel_mst(&mst, &mut residuals);
 
-        assert_eq!(
-            paths,
-            vec![
-                vec![4, 2, 1],
-                vec![5, 3],
-            ]
-        );
+        assert_eq!(paths, vec![vec![4, 2, 1], vec![5, 3],]);
     }
 
     fn make_genome(id: &str, genes: &[u32]) -> Genome {
@@ -622,17 +556,11 @@ mod tests {
 
     #[test]
     fn creates_new_genome_when_no_existing_genome_is_compatible() {
-        let mut genomes = vec![
-            make_genome("1", &[1, 2, 3]),
-        ];
+        let mut genomes = vec![make_genome("1", &[1, 2, 3])];
 
         let mut pool = GlobalIDPool::new(2);
 
-        let result = assign_paths_to_genomes(
-            vec![vec![1, 4, 3]],
-            &mut genomes,
-            &mut pool,
-        );
+        let result = assign_paths_to_genomes(vec![vec![1, 4, 3]], &mut genomes, &mut pool);
 
         assert!(result.is_ok());
         assert_eq!(genomes.len(), 2);
@@ -654,12 +582,7 @@ mod tests {
 
         let mut pool = GlobalIDPool::new(1);
 
-        let result = compute_component_genomes(
-            &mst,
-            &component_graph,
-            &mut pool,
-        )
-            .unwrap();
+        let result = compute_component_genomes(&mst, &component_graph, &mut pool).unwrap();
 
         assert_eq!(result.genomes.len(), 1);
 
@@ -697,12 +620,7 @@ mod tests {
 
         let mut pool = GlobalIDPool::new(1);
 
-        let result = compute_component_genomes(
-            &mst,
-            &component_graph,
-            &mut pool,
-        )
-            .unwrap();
+        let result = compute_component_genomes(&mst, &component_graph, &mut pool).unwrap();
 
         assert_eq!(result.genomes.len(), 1);
 
@@ -736,11 +654,7 @@ mod tests {
 
         let mut pool = GlobalIDPool::new(1);
 
-        let result = assign_genomes(
-            &graph,
-            "P1",
-            &mut pool,
-        ).unwrap();
+        let result = assign_genomes(&graph, "P1", &mut pool).unwrap();
 
         assert_eq!(result.pangenome.len(), 1);
         assert_eq!(result.pangenome.total_gene_count(), 3);
@@ -753,11 +667,7 @@ mod tests {
         let graph = WeightedAdjacencyGraph::default();
         let mut pool = GlobalIDPool::new(1);
 
-        let result = assign_genomes(
-            &graph,
-            "P1",
-            &mut pool,
-        );
+        let result = assign_genomes(&graph, "P1", &mut pool);
 
         assert!(result.is_err());
     }

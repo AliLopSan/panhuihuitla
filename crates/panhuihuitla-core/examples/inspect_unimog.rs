@@ -9,14 +9,15 @@ use rustc_hash::FxHashMap;
 fn main() {
     let path = match env::args().nth(1) {
         Some(arg) => PathBuf::from(arg),
-        None => PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../data/genomes/aristolochia.unimog"),
+        None => {
+            PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/genomes/aristolochia.unimog")
+        }
     };
 
     println!("Parsing UNIMOG file: {}", path.display());
     let start = Instant::now();
 
-    let genomes = match read_unimog_file(&path,2) {
+    let genomes = match read_unimog_file(&path, 2) {
         Ok(g) => g,
         Err(err) => {
             eprintln!("Error parsing {}: {err}", path.display());
@@ -61,7 +62,11 @@ fn main() {
         println!(" Genome: {}", genome.genome_id);
         println!("====================================================");
         println!("  Unique Genes (Nodes): {:<10}", unique_genes);
-        println!("  Total Adjacencies (Edges): {:<10} (Sum of weights: {})", genome.graph.len(), total_adjacencies);
+        println!(
+            "  Total Adjacencies (Edges): {:<10} (Sum of weights: {})",
+            genome.graph.len(),
+            total_adjacencies
+        );
         println!("----------------------------------------------------");
         println!("  Node Degrees:");
         println!("    - Min:     {:<10}", min_deg);

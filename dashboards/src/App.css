@@ -232,3 +232,276 @@
     grid-template-columns: 1fr;
   }
 }
+/* PhylogeneticTree styling */
+#phylogenetic-tree-container {
+  width: 100%;
+  min-height: 650px;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: transparent;
+  overflow: hidden;
+}
+
+#phylogenetic-tree-container svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#phylogenetic-tree-container .node circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  cursor: pointer;
+  transition: transform 160ms ease, filter 160ms ease, stroke-width 160ms ease;
+}
+
+#phylogenetic-tree-container svg circle:hover {
+  transform: scale(3);
+  stroke-width: 3.5px;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.45));
+}
+
+#phylogenetic-tree-container .branch,
+#phylogenetic-tree-container path.branch {
+  transition: stroke 160ms ease, stroke-width 160ms ease;
+}
+
+/* Make leaf labels easier to read */
+#phylogenetic-tree-container svg text {
+  font-size: 13px;
+  fill: var(--text-primary, #334155);
+}
+
+#phylogenetic-tree-container svg polygon {
+  pointer-events: none;
+  stroke-linejoin: round;
+}
+
+#phylogenetic-tree-container polygon {
+  filter: drop-shadow(0 0 5px rgba(254, 212, 26, 0.5));
+}
+
+
+/* =========================================
+   Main dashboard layout
+   ========================================= */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 1.25rem 1.5rem;
+}
+
+.app-header {
+  flex: 0 0 auto;
+  margin-bottom: 1rem;
+}
+
+.app-header h1 {
+  margin: 0;
+}
+
+.app-header p {
+  margin: 0.35rem 0 0;
+  color: var(--text-secondary, #64748b);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  gap: 1rem;
+  transition: grid-template-columns 500ms ease;
+}
+
+/* =========================================
+   Tree panel
+   ========================================= */
+
+.tree-panel {
+  min-width: 0;
+  min-height: 0;
+  transition: all 500ms ease;
+}
+
+.tree-panel > section {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#phylogenetic-tree-container {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  padding: 0.5rem;
+  overflow: hidden;
+}
+
+#phylogenetic-tree-container svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+/* =========================================
+   Selected organism: 40 / 60 split
+   ========================================= */
+
+.dashboard.has-selection {
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+}
+
+.visualization-panel {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 1rem;
+  overflow: hidden;
+}
+
+/* =========================================
+   Overview and gene distribution
+   ========================================= */
+
+.overview-panel,
+.distribution-panel {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.75rem;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+}
+
+.overview-panel h2 {
+  margin-top: 0;
+}
+
+/* Split the right panel when a window is selected. */
+
+.dashboard.has-distribution .visualization-panel {
+  grid-template-rows: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+
+/* Make the distribution fit its smaller panel. */
+
+.distribution-panel .distribution-layout {
+  grid-template-columns: minmax(130px, 0.8fr) minmax(0, 1.2fr);
+  gap: 0.75rem;
+  margin-top: 0;
+}
+
+.distribution-panel .genome-composition,
+.distribution-panel .gene-distribution {
+  padding: 0.75rem;
+}
+
+.distribution-panel .stat-value {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.distribution-panel h4 {
+  font-size: 0.95rem;
+}
+
+.distribution-panel .recharts-responsive-container {
+  min-width: 0;
+}
+
+/* =========================================
+   Smaller screens
+   ========================================= */
+
+@media (max-width: 850px) {
+  .app {
+    min-height: 100vh;
+    padding: 1rem;
+  }
+
+  .dashboard,
+  .dashboard.has-selection {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tree-panel {
+    min-height: 450px;
+  }
+
+  .visualization-panel {
+    grid-template-rows: auto;
+    overflow: visible;
+  }
+
+  .dashboard.has-distribution .visualization-panel {
+    grid-template-rows: auto auto;
+  }
+
+  .overview-panel,
+  .distribution-panel {
+    overflow: visible;
+  }
+
+  .distribution-panel .distribution-layout {
+    grid-template-columns: 1fr;
+  }
+
+  #phylogenetic-tree-container {
+    min-height: 450px;
+  }
+}
+/* =========================================
+   Phylogenetic tree viewport
+   ========================================= */
+
+#phylogenetic-tree-container {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  overflow: auto;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 12px;
+}
+
+/* Preserve the SVG's intrinsic dimensions and proportions. */
+#phylogenetic-tree-container svg {
+  display: block;
+  width: 1800px;
+  height: 1000px;
+  max-width: none;
+}
+
+/* Make labels readable. */
+#phylogenetic-tree-container svg text {
+  font-size: 16px;
+  fill: var(--text-primary, #334155);
+}
+
+/* Keep the tree panel constrained to its grid column. */
+.tree-panel {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tree-panel > section {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tree-panel #phylogenetic-tree-container {
+  flex: 1;
+  min-height: 0;
+}

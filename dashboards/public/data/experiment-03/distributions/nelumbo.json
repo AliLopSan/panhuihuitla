@@ -1,0 +1,146 @@
+{
+    "organism": "nelumbo",
+    "results": [
+        {
+            "window_size": 2,
+            "number_of_genomes": 5,
+            "pangenome_size": 5988,
+            "core_size": 1,
+            "shell_size": 5987,
+            "genes_per_genome": [
+                3537,
+                3509,
+                238,
+                2430,
+                50
+            ]
+        },
+        {
+            "window_size": 3,
+            "number_of_genomes": 9,
+            "pangenome_size": 5988,
+            "core_size": 0,
+            "shell_size": 5988,
+            "genes_per_genome": [
+                3425,
+                3287,
+                1113,
+                281,
+                894,
+                2867,
+                4463,
+                3964,
+                213
+            ]
+        },
+        {
+            "window_size": 4,
+            "number_of_genomes": 13,
+            "pangenome_size": 5988,
+            "core_size": 0,
+            "shell_size": 5988,
+            "genes_per_genome": [
+                2901,
+                2803,
+                1652,
+                623,
+                300,
+                403,
+                956,
+                2536,
+                3688,
+                4797,
+                4507,
+                4426,
+                112
+            ]
+        },
+        {
+            "window_size": 5,
+            "number_of_genomes": 16,
+            "pangenome_size": 5988,
+            "core_size": 0,
+            "shell_size": 5988,
+            "genes_per_genome": [
+                2526,
+                2350,
+                1805,
+                1069,
+                441,
+                280,
+                325,
+                744,
+                1791,
+                3249,
+                3972,
+                5029,
+                5300,
+                4720,
+                4728,
+                153
+            ]
+        },
+        {
+            "window_size": 6,
+            "number_of_genomes": 20,
+            "pangenome_size": 5988,
+            "core_size": 0,
+            "shell_size": 5988,
+            "genes_per_genome": [
+                2126,
+                2148,
+                1767,
+                1155,
+                728,
+                349,
+                265,
+                263,
+                427,
+                682,
+                1261,
+                2373,
+                3238,
+                3696,
+                4477,
+                4861,
+                4562,
+                4719,
+                4702,
+                3460
+            ]
+        },
+        {
+            "window_size": 7,
+            "number_of_genomes": 24,
+            "pangenome_size": 5988,
+            "core_size": 0,
+            "shell_size": 5988,
+            "genes_per_genome": [
+                1910,
+                1886,
+                1635,
+                1183,
+                832,
+                574,
+                320,
+                298,
+                357,
+                479,
+                638,
+                845,
+                1588,
+                2372,
+                3017,
+                3404,
+                3794,
+                4606,
+                4423,
+                4665,
+                4737,
+                4827,
+                4798,
+                2773
+            ]
+        }
+    ]
+}

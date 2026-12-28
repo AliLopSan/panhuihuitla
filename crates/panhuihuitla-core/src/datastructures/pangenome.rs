@@ -14,10 +14,7 @@ pub struct Pangenome {
 }
 
 impl Pangenome {
-    pub fn new(
-        pangenome_id: impl Into<String>,
-        genomes: Vec<Genome>,
-    ) -> Self {
+    pub fn new(pangenome_id: impl Into<String>, genomes: Vec<Genome>) -> Self {
         let mut pangenome = Self {
             pangenome_id: pangenome_id.into(),
             genomes,
@@ -125,9 +122,7 @@ impl Pangenome {
     }
 
     pub fn remove_genome(&mut self, genome_id: &str) -> Option<Genome> {
-        let index = self.genomes
-            .iter()
-            .position(|g| g.genome_id == genome_id)?;
+        let index = self.genomes.iter().position(|g| g.genome_id == genome_id)?;
 
         let removed = self.genomes.remove(index);
         self.recompute_properties();
@@ -135,18 +130,9 @@ impl Pangenome {
         Some(removed)
     }
 
-    pub fn replace_genome(
-        &mut self,
-        genome_id: &str,
-        new_genome: Genome,
-    ) -> Result<(), String> {
-        let Some(index) = self.genomes
-            .iter()
-            .position(|g| g.genome_id == genome_id)
-        else {
-            return Err(format!(
-                "Genome with ID '{genome_id}' not found"
-            ));
+    pub fn replace_genome(&mut self, genome_id: &str, new_genome: Genome) -> Result<(), String> {
+        let Some(index) = self.genomes.iter().position(|g| g.genome_id == genome_id) else {
+            return Err(format!("Genome with ID '{genome_id}' not found"));
         };
 
         self.genomes[index] = new_genome;
@@ -173,9 +159,7 @@ impl Pangenome {
 
     pub fn check_integrity(&self) -> Result<(), String> {
         if self.genomes.is_empty() {
-            return Err(
-                "Integrity failure: pangenome contains no genomes".to_string()
-            );
+            return Err("Integrity failure: pangenome contains no genomes".to_string());
         }
 
         for genome in &self.genomes {

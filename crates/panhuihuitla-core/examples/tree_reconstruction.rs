@@ -1,18 +1,17 @@
+use panhuihuitla_core::algorithm::{AncestralReconstructionRule, MajorityUnitaryRule};
+use panhuihuitla_core::io::unimog::{AdjacencyGenome, read_unimog_file};
+use panhuihuitla_core::model::WeightedAdjacencyGraph;
+use panhuihuitla_core::tree::{Tree, TreeNode};
+use rustc_hash::FxHashMap;
+use std::cell::RefCell;
 use std::collections::HashMap;
 use std::env;
 use std::fs::{self, File};
 use std::io::{BufWriter, Write};
 use std::path::PathBuf;
 use std::process;
-use std::time::Instant;
-use std::cell::RefCell;
 use std::rc::Rc;
-use panhuihuitla_core::tree::{Tree, TreeNode};
-use panhuihuitla_core::algorithm::{AncestralReconstructionRule, MajorityUnitaryRule};
-use panhuihuitla_core::io::unimog::{read_unimog_file, AdjacencyGenome};
-use panhuihuitla_core::model::WeightedAdjacencyGraph;
-use rustc_hash::FxHashMap;
-
+use std::time::Instant;
 
 /// Returns the node's label if present.
 /// If missing: uses "Root" when `node_rc` is `tree.root`,
@@ -137,7 +136,9 @@ fn escape_csv(field: &str) -> String {
 }
 
 /// Helper to read a node's label cleanly without chained combinators.
-fn get_node_label(node_rc: &std::rc::Rc<std::cell::RefCell<panhuihuitla_core::tree::TreeNode>>) -> String {
+fn get_node_label(
+    node_rc: &std::rc::Rc<std::cell::RefCell<panhuihuitla_core::tree::TreeNode>>,
+) -> String {
     let borrowed = node_rc.borrow();
     match &borrowed.label {
         Some(text) => text.clone(),
@@ -151,15 +152,13 @@ fn main() {
     // Arg 1: Path to the Newick tree file
     let tree_path = match args.next() {
         Some(path) => PathBuf::from(path),
-        None => PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../data/trees/common_tree.nwk"),
+        None => PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/trees/common_tree.nwk"),
     };
 
     // Arg 2: Path to the genomes folder
     let genomes_dir = match args.next() {
         Some(path) => PathBuf::from(path),
-        None => PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../data/genomes/genomes_tree3/"),
+        None => PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/genomes/genomes_tree3/"),
     };
 
     // Arg 3: Output CSV path
@@ -222,7 +221,7 @@ fn main() {
                 };
 
                 if ext_matches {
-                    if let Ok(loaded_genomes) = read_unimog_file(&path,2) {
+                    if let Ok(loaded_genomes) = read_unimog_file(&path, 2) {
                         for ag in loaded_genomes {
                             let key = ag.genome_id.to_lowercase();
                             genome_by_lower_id.insert(key, ag);
@@ -232,7 +231,10 @@ fn main() {
             }
         }
     } else {
-        eprintln!("Error: Genomes directory '{}' not found.", genomes_dir.display());
+        eprintln!(
+            "Error: Genomes directory '{}' not found.",
+            genomes_dir.display()
+        );
         process::exit(1);
     }
 
@@ -359,7 +361,7 @@ fn main() {
             stats.max_weight,
             stats.avg_weight
         )
-            .expect("Failed to write CSV row");
+        .expect("Failed to write CSV row");
         all_stats.push(stats);
     }
 

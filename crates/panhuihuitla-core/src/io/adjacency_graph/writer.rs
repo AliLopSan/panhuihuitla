@@ -1,4 +1,3 @@
-
 use std::fs::File;
 use std::io::BufWriter;
 use std::path::Path;
@@ -40,19 +39,13 @@ pub fn write_adjacency_graph<P: AsRef<Path>>(
     writer.write_record(["source", "target", "weight"])?;
 
     for ((source, target), weight) in edges {
-        writer.write_record([
-            source.to_string(),
-            target.to_string(),
-            weight.to_string(),
-        ])?;
+        writer.write_record([source.to_string(), target.to_string(), weight.to_string()])?;
     }
 
     writer.flush()?;
 
     Ok(())
 }
-
-
 
 #[cfg(test)]
 mod tests {
@@ -85,12 +78,7 @@ mod tests {
 
         assert_eq!(
             contents,
-            concat!(
-            "source,target,weight\n",
-            "1,2,7\n",
-            "1,3,5\n",
-            "3,4,2\n",
-            )
+            concat!("source,target,weight\n", "1,2,7\n", "1,3,5\n", "3,4,2\n",)
         );
     }
 
@@ -153,4 +141,3 @@ mod tests {
         assert!(!path.exists());
     }
 }
-

@@ -15,11 +15,7 @@ pub struct MstNode {
 }
 
 impl MstNode {
-    pub fn new(
-        gene_id: u32,
-        parent: Option<usize>,
-        parent_edge_weight: Option<usize>,
-    ) -> Self {
+    pub fn new(gene_id: u32, parent: Option<usize>, parent_edge_weight: Option<usize>) -> Self {
         Self {
             gene_id,
             parent,
@@ -60,19 +56,10 @@ impl Mst {
         self.nodes.is_empty()
     }
 
-    pub fn add_child(
-        &mut self,
-        parent_idx: usize,
-        gene_id: u32,
-        weight: usize,
-    ) -> usize {
+    pub fn add_child(&mut self, parent_idx: usize, gene_id: u32, weight: usize) -> usize {
         let child_idx = self.nodes.len();
 
-        let child = MstNode::new(
-            gene_id,
-            Some(parent_idx),
-            Some(weight),
-        );
+        let child = MstNode::new(gene_id, Some(parent_idx), Some(weight));
 
         self.nodes.push(child);
         self.nodes[parent_idx].children.push(child_idx);

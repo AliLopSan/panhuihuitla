@@ -1,4 +1,3 @@
-
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -94,7 +93,6 @@ fn extract_organism_name(path: &Path) -> Result<String, String> {
     Ok(name.to_string())
 }
 
-
 fn process_adjacency_graph(
     input_path: &Path,
     output_dir: &Path,
@@ -109,10 +107,7 @@ fn process_adjacency_graph(
     let graph = read_adjacency_graph(input_path)?;
 
     if graph.is_empty() {
-        return Err(format!(
-            "Empty adjacency graph: {}",
-            input_path.display()
-        ).into());
+        return Err(format!("Empty adjacency graph: {}", input_path.display()).into());
     }
 
     println!("    Loaded {} weighted edges.", graph.len());
@@ -121,16 +116,11 @@ fn process_adjacency_graph(
     let pangenome_id = format!("{organism}_window_{window_size}");
 
     // 3. Run MST assignment and pangenome refinement.
-    let pangenome = run_mst_inference(
-        &graph,
-        pangenome_id,
-        id_pool,
-    )
-        .map_err(|error| {
-            std::io::Error::other(format!(
-                "MST inference failed for {organism}, window {window_size}: {error}"
-            ))
-        })?;
+    let pangenome = run_mst_inference(&graph, pangenome_id, id_pool).map_err(|error| {
+        std::io::Error::other(format!(
+            "MST inference failed for {organism}, window {window_size}: {error}"
+        ))
+    })?;
 
     // 4. Save the inferred pangenome.
     let output_path = output_dir.join(format!("{organism}_peeled.unimog"));
@@ -142,26 +132,19 @@ fn process_adjacency_graph(
     Ok(())
 }
 
-
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let experiment_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     let project_root = experiment_dir.join("../..");
 
-    let input_dir = project_root.join(
-        "experiments/01_adjacency_generation/results/adjacency_graphs"
-    );
+    let input_dir =
+        project_root.join("experiments/01_adjacency_generation/results/adjacency_graphs");
 
-    let output_root = project_root.join(
-        "experiments/02_mst_peeling/results"
-    );
+    let output_root = project_root.join("experiments/02_mst_peeling/results");
 
     let window_directories = find_window_directories(&input_dir)?;
 
     if window_directories.is_empty() {
-        return Err(format!(
-            "No window directories found in {}",
-            input_dir.display()
-        ).into());
+        return Err(format!("No window directories found in {}", input_dir.display()).into());
     }
 
     // One ID pool for the entire experiment.
@@ -171,8 +154,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let window_size = extract_window_size(&window_dir)?;
 
         // Keep results separated by window size.
-        let window_output_dir =
-            output_root.join(format!("window_{window_size}"));
+        let window_output_dir = output_root.join(format!("window_{window_size}"));
 
         fs::create_dir_all(&window_output_dir)?;
 
@@ -187,9 +169,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         progress.set_style(
             ProgressStyle::with_template(
-                "[{bar:40.cyan/blue}] {pos}/{len} {spinner:.green} {msg} ({elapsed_precise})"
+                "[{bar:40.cyan/blue}] {pos}/{len} {spinner:.green} {msg} ({elapsed_precise})",
             )?
-                .progress_chars("##-"),
+            .progress_chars("##-"),
         );
 
         // Refresh the display while a long inference is running.
@@ -200,12 +182,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
             progress.set_message(organism.clone());
 
-            process_adjacency_graph(
-                &graph_file,
-                &window_output_dir,
-                window_size,
-                &mut id_pool,
-            )?;
+            process_adjacency_graph(&graph_file, &window_output_dir, window_size, &mut id_pool)?;
 
             progress.inc(1);
         }

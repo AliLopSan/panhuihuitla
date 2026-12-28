@@ -13,26 +13,29 @@ fn main() {
     // Arg 1: Path to the NCBI taxonomy Newick tree file (defaults to data/trees/common_tree.nwk)
     let tree_path = match args.next() {
         Some(path) => PathBuf::from(path),
-        None => PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../data/trees/common_tree.nwk"),
+        None => PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/trees/common_tree.nwk"),
     };
 
     // Arg 2: Path to the genomes folder or file for leaf validation (optional)
     let genomes_dir = match args.next() {
         Some(path) => PathBuf::from(path),
-        None => PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../data/genomes/"),
+        None => PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/genomes/"),
     };
 
     println!("----------------------------------------------------");
-    println!(" 1. Loading NCBI Taxonomy Tree from: {}", tree_path.display());
+    println!(
+        " 1. Loading NCBI Taxonomy Tree from: {}",
+        tree_path.display()
+    );
     println!("----------------------------------------------------");
 
     let newick_content = match fs::read_to_string(&tree_path) {
         Ok(content) => content,
         Err(err) => {
             eprintln!("Error reading tree file {}: {err}", tree_path.display());
-            eprintln!("Tip: Place your NCBI Newick file at data/trees/ncbi_taxonomy.nwk or pass path via CLI.");
+            eprintln!(
+                "Tip: Place your NCBI Newick file at data/trees/ncbi_taxonomy.nwk or pass path via CLI."
+            );
             process::exit(1);
         }
     };
@@ -61,7 +64,10 @@ fn main() {
     // 2. Leaf-to-Genome Validation Phase
     if genomes_dir.exists() && genomes_dir.is_dir() {
         println!("----------------------------------------------------");
-        println!(" 2. Validating Leaf Nodes against Genomes in: {}", genomes_dir.display());
+        println!(
+            " 2. Validating Leaf Nodes against Genomes in: {}",
+            genomes_dir.display()
+        );
         println!("----------------------------------------------------");
 
         // Load all .unimog / .txt genomes from the folder
@@ -72,7 +78,7 @@ fn main() {
                 if path.is_file() {
                     if let Some(ext) = path.extension() {
                         if ext.eq_ignore_ascii_case("unimog") || ext.eq_ignore_ascii_case("txt") {
-                            if let Ok(genomes) = read_unimog_file(&path,2) {
+                            if let Ok(genomes) = read_unimog_file(&path, 2) {
                                 all_genomes.extend(genomes);
                             }
                         }
@@ -81,13 +87,12 @@ fn main() {
             }
         }
 
-        let genome_ids: std::collections::HashSet<String> = all_genomes
-            .iter()
-            .map(|g| g.genome_id.clone())
-            .collect();
+        let genome_ids: std::collections::HashSet<String> =
+            all_genomes.iter().map(|g| g.genome_id.clone()).collect();
 
         // Build a case-insensitive lookup map: normalized_id -> original_id
-        let mut genome_map: std::collections::HashMap<String, String> = std::collections::HashMap::default();
+        let mut genome_map: std::collections::HashMap<String, String> =
+            std::collections::HashMap::default();
         for g in &all_genomes {
             let normalized = g.genome_id.to_lowercase();
             genome_map.insert(normalized, g.genome_id.clone());
@@ -120,6 +125,9 @@ fn main() {
         }
         println!("====================================================\n");
     } else {
-        println!("Skipping leaf-to-genome validation (genomes path '{}' not found).", genomes_dir.display());
+        println!(
+            "Skipping leaf-to-genome validation (genomes path '{}' not found).",
+            genomes_dir.display()
+        );
     }
 }
