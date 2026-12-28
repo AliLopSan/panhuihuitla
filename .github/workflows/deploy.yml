@@ -21,27 +21,27 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
-          cache-dependency-path: panhuihuitla/dashboards/package-lock.json
+          cache-dependency-path: dashboards/package-lock.json
 
       - name: Install dependencies
-        working-directory: panhuihuitla/dashboards
+        working-directory: dashboards
         run: npm ci
 
       - name: Build dashboard
-        working-directory: panhuihuitla/dashboards
+        working-directory: dashboards
         run: npm run build
 
       - name: Upload build
         uses: actions/upload-pages-artifact@v3
         with:
-          path: panhuihuitla/dashboards/dist
+          path: dashboards/dist
 
   deploy:
     runs-on: ubuntu-latest
