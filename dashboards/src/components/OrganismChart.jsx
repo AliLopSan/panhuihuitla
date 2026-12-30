@@ -57,6 +57,7 @@ function OrganismChart({
   results,
   selectedWindowSize,
   onSelectWindowSize,
+  chartHeight = 160,
 }) {
   const panelRef = useRef(null);
 
@@ -67,33 +68,55 @@ function OrganismChart({
   }
 
   useEffect(() => {
-  if (!panelRef.current) return;
+    if (!panelRef.current) return;
 
-  animate(panelRef.current, {
-    opacity: [0, 1],
-    translateY: [12, 0],
-    duration: 350,
-    ease: 'outQuad',
-  });
-}, [organism]);
+    animate(panelRef.current, {
+      opacity: [0, 1],
+      translateY: [12, 0],
+      duration: 350,
+      ease: 'outQuad',
+    });
+  }, [organism]);
 
   return (
-    <article ref={panelRef}>
-      <h3
+    <article
+      ref={panelRef}
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        minHeight: 0,
+      }}
+    >
+      <div
         style={{
-          fontSize: '1.4rem',
-          marginTop: 0,
-          marginBottom: '0.75rem',
-          fontWeight: 600,
+          display: 'flex',
+          alignItems: 'baseline',
+          justifyContent: 'space-between',
+          gap: '0.75rem',
+          marginBottom: '0.35rem',
         }}
       >
-        {organism}
-      </h3>
+        <h3
+          style={{
+            fontSize: '1.15rem',
+            margin: 0,
+            fontWeight: 600,
+          }}
+        >
+          {organism}
+        </h3>
 
-      <ResponsiveContainer width="100%" height={260}>
+        {selectedWindowSize !== null && (
+          <span style={{ fontSize: '0.85rem', color: '#475569' }}>
+            Window: <strong>{selectedWindowSize}</strong>
+          </span>
+        )}
+      </div>
+
+      <ResponsiveContainer width="100%" height={chartHeight}>
         <BarChart
           data={results}
-          margin={{ top: 10, right: 20, bottom: 16, left: 20 }}
+          margin={{ top: 8, right: 16, bottom: 14, left: 12 }}
         >
           <CartesianGrid strokeDasharray="3 3" />
 
@@ -109,10 +132,10 @@ function OrganismChart({
           <YAxis
             allowDecimals={false}
             label={{
-              value: 'Number of genomes',
+              value: 'Genomes',
               angle: -90,
               position: 'insideLeft',
-              offset: -5,
+              offset: 4,
               style: { textAnchor: 'middle' },
             }}
           />
@@ -137,14 +160,6 @@ function OrganismChart({
           </Bar>
         </BarChart>
       </ResponsiveContainer>
-
-      {selectedWindowSize !== null && (
-        <div>
-          <p>
-            Selected window size: <strong>{selectedWindowSize}</strong>
-          </p>
-        </div>
-      )}
     </article>
   );
 }

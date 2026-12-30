@@ -1,0 +1,116 @@
+{
+    "organism": "cinnamomum",
+    "results": [
+        {
+            "window_size": 2,
+            "number_of_genomes": 3,
+            "pangenome_size": 5492,
+            "core_size": 334,
+            "shell_size": 5158,
+            "genes_per_genome": [
+                3265,
+                2927,
+                2029
+            ]
+        },
+        {
+            "window_size": 3,
+            "number_of_genomes": 5,
+            "pangenome_size": 5661,
+            "core_size": 195,
+            "shell_size": 5466,
+            "genes_per_genome": [
+                3171,
+                2832,
+                3475,
+                4079,
+                2153
+            ]
+        },
+        {
+            "window_size": 4,
+            "number_of_genomes": 9,
+            "pangenome_size": 5670,
+            "core_size": 37,
+            "shell_size": 5633,
+            "genes_per_genome": [
+                2672,
+                2587,
+                2071,
+                2628,
+                3147,
+                3236,
+                2869,
+                2057,
+                2560
+            ]
+        },
+        {
+            "window_size": 5,
+            "number_of_genomes": 11,
+            "pangenome_size": 5671,
+            "core_size": 57,
+            "shell_size": 5614,
+            "genes_per_genome": [
+                2316,
+                2234,
+                1712,
+                2221,
+                2657,
+                3737,
+                3850,
+                3939,
+                3962,
+                2621,
+                2825
+            ]
+        },
+        {
+            "window_size": 6,
+            "number_of_genomes": 14,
+            "pangenome_size": 5671,
+            "core_size": 20,
+            "shell_size": 5651,
+            "genes_per_genome": [
+                1988,
+                1958,
+                1630,
+                2050,
+                2354,
+                2666,
+                3417,
+                3725,
+                3763,
+                3723,
+                3735,
+                2550,
+                2904,
+                2973
+            ]
+        },
+        {
+            "window_size": 7,
+            "number_of_genomes": 15,
+            "pangenome_size": 5671,
+            "core_size": 28,
+            "shell_size": 5643,
+            "genes_per_genome": [
+                1777,
+                1689,
+                1537,
+                1883,
+                2125,
+                2428,
+                2997,
+                4214,
+                4832,
+                5008,
+                4964,
+                4826,
+                4738,
+                2782,
+                1373
+            ]
+        }
+    ]
+}

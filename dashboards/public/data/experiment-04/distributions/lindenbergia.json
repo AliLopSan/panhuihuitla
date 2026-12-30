@@ -1,0 +1,118 @@
+{
+    "organism": "lindenbergia",
+    "results": [
+        {
+            "window_size": 2,
+            "number_of_genomes": 3,
+            "pangenome_size": 5249,
+            "core_size": 193,
+            "shell_size": 5056,
+            "genes_per_genome": [
+                3116,
+                2928,
+                1453
+            ]
+        },
+        {
+            "window_size": 3,
+            "number_of_genomes": 6,
+            "pangenome_size": 5458,
+            "core_size": 61,
+            "shell_size": 5397,
+            "genes_per_genome": [
+                3103,
+                2740,
+                2115,
+                3395,
+                3274,
+                1367
+            ]
+        },
+        {
+            "window_size": 4,
+            "number_of_genomes": 9,
+            "pangenome_size": 5462,
+            "core_size": 20,
+            "shell_size": 5442,
+            "genes_per_genome": [
+                2591,
+                2380,
+                1489,
+                2177,
+                2446,
+                3177,
+                3312,
+                3265,
+                1936
+            ]
+        },
+        {
+            "window_size": 5,
+            "number_of_genomes": 11,
+            "pangenome_size": 5460,
+            "core_size": 24,
+            "shell_size": 5436,
+            "genes_per_genome": [
+                2156,
+                2087,
+                1974,
+                2375,
+                2624,
+                3327,
+                3698,
+                3615,
+                3638,
+                1922,
+                2235
+            ]
+        },
+        {
+            "window_size": 6,
+            "number_of_genomes": 14,
+            "pangenome_size": 5461,
+            "core_size": 18,
+            "shell_size": 5443,
+            "genes_per_genome": [
+                1919,
+                1852,
+                1668,
+                2093,
+                2287,
+                2236,
+                2833,
+                3256,
+                3404,
+                3636,
+                3702,
+                3170,
+                2171,
+                2391
+            ]
+        },
+        {
+            "window_size": 7,
+            "number_of_genomes": 16,
+            "pangenome_size": 5460,
+            "core_size": 21,
+            "shell_size": 5439,
+            "genes_per_genome": [
+                1673,
+                1642,
+                1549,
+                1850,
+                2158,
+                2424,
+                2727,
+                3259,
+                3664,
+                3941,
+                3952,
+                3822,
+                3923,
+                3373,
+                2389,
+                2506
+            ]
+        }
+    ]
+}
