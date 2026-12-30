@@ -29,7 +29,7 @@ Thus, genomes with gene counts equal to or below the median are excluded.
 
 Note that this threshold is recalculated for every given pangenome. Consequently, different pangenomes may have different filtering thresholds.
 
-## Distance Computation
+## 2. Distance Computation
 
-Following filtering, pairwise distances of all leaves and ancestors are computed using dcj-id distance in UNIMOG.
+Following filtering, pairwise distances of all leaves and ancestors for each window size are computed using dcj-id distance in UNIMOG.
 

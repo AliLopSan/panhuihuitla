@@ -39,6 +39,12 @@ Inferred pangenomes       Ancestral weighted adjacency
                                   v
                          Ancestral pangenomes
                               (UNIMOG)
+                                  |
+                                  v
+                     04 - Filtering
+                          and DCJ-id Distance
+                          Calculation
+
 ```
 
 Experiment 02 explores direct pangenome inference from the adjacency graphs generated in Experiment 01. Experiment 03 investigates an alternative, phylogenetically informed workflow in which ancestral adjacency graphs are constructed before applying MST peeling.
@@ -93,6 +99,10 @@ The separation between steinerization and multiplicity retrieval allows alternat
 
 See [`03_ancestral_pangenomes/README.md`](03_ancestral_pangenomes/README.md) for methodology, configuration, and execution instructions.
 
+### 04 - Filtering and Distance Calculation
+
+This step is under construction.
+
 ## Repository structure
 
 ```text
@@ -114,13 +124,19 @@ experiments/
 │   ├── python/
 │   ├── src/
 │   └── results/
-│
 └── 03_ancestral_pangenomes/
-    ├── Cargo.toml
-    ├── README.md
+|   ├── Cargo.toml
+|   ├── README.md
+|   ├── configs/
+|   ├── python/
+|   ├── src/
+|   ├── tests/
+|    └── results/
+│
+└── 04_filtering_distances/
+    ├── analysis/
     ├── configs/
-    ├── python/
-    ├── src/
+    ├── scripts/
     ├── tests/
     └── results/
 ```
