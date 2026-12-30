@@ -10,7 +10,6 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 
-
 function CountUp({ value }) {
   const safeValue = Number(value) || 0;
   const [displayValue, setDisplayValue] = useState(safeValue);
@@ -32,9 +31,7 @@ function CountUp({ value }) {
 
       const easedProgress = 1 - Math.pow(1 - progress, 3);
 
-      setDisplayValue(
-        Math.round(safeValue * easedProgress)
-      );
+      setDisplayValue(Math.round(safeValue * easedProgress));
 
       if (progress < 1) {
         animationFrame = requestAnimationFrame(updateCount);
@@ -51,8 +48,7 @@ function CountUp({ value }) {
   return <>{displayValue.toLocaleString()}</>;
 }
 
-
-function GeneDistribution({ organism, windowSize }) {
+function GeneDistribution({ organism, experiment, windowSize }) {
   const [organismData, setOrganismData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -62,6 +58,7 @@ function GeneDistribution({ organism, windowSize }) {
       try {
         setIsLoading(true);
         setError(null);
+        setOrganismData(null);
 
         const filename = getOrganismFilename(organism);
 
@@ -70,11 +67,11 @@ function GeneDistribution({ organism, windowSize }) {
         }
 
         const response = await fetch(
-          `${import.meta.env.BASE_URL}/data/experiment-03/distributions/${filename}.json`
+          `${import.meta.env.BASE_URL}/data/${experiment}/distributions/${filename}.json`
         );
 
         if (!response.ok) {
-        throw new Error(`Could not load ${filename}.json`);
+          throw new Error(`Could not load ${filename}.json`);
         }
 
         const data = await response.json();
@@ -87,7 +84,7 @@ function GeneDistribution({ organism, windowSize }) {
     }
 
     loadOrganismData();
-  }, [organism]);
+  }, [organism, experiment]);
 
   if (isLoading) {
     return <p>Loading gene distribution...</p>;
@@ -110,6 +107,7 @@ function GeneDistribution({ organism, windowSize }) {
     : [];
 
   let bins = [];
+
   if (values.length > 0) {
     const numberOfBins = Math.min(10, values.length);
     const minValue = Math.min(...values);
@@ -145,48 +143,36 @@ function GeneDistribution({ organism, windowSize }) {
       <div
         className="genome-composition"
         style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '0.9rem',
-          padding: '1rem',
+          padding: '0.65rem 0.85rem',
           borderRadius: '8px',
           backgroundColor: 'rgba(72, 33, 115, 0.08)',
         }}
       >
-        <h4 style={{ margin: 0, fontSize: '1.05rem' }}>Peeled Pangenome Composition</h4>
+        <h4 style={{ margin: 0, fontSize: '1.05rem', gridColumn: '1 / -1', }}>
+          Peeled Pangenome Composition
+        </h4>
 
-        <div
-          className="composition-stat"
-          style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}
-        >
-          <span
-            className="stat-value core-value"
-            style={{ fontSize: '2rem', fontWeight: 700, lineHeight: 1.1 }}
-          >
+        <div className="composition-stat">
+          <span className="stat-value core-value">
             <CountUp value={result.core_size} />
           </span>
-          <span className="stat-label" style={{ fontSize: '0.9rem' }}>
+          <span className="stat-label">
             Core gene(s)
           </span>
         </div>
 
-        <div
-          className="composition-stat"
-          style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}
-        >
-          <span
-            className="stat-value shell-value"
-            style={{ fontSize: '2rem', fontWeight: 700, lineHeight: 1.1 }}
-          >
+        <div className="composition-stat">
+          <span className="stat-value shell-value">
             <CountUp value={result.shell_size} />
           </span>
-          <span className="stat-label" style={{ fontSize: '0.9rem' }}>
+          <span className="stat-label">
             Shell gene(s)
           </span>
         </div>
 
         <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem' }}>
-          Number of constituent genomes: <strong>{result.number_of_genomes}</strong>
+          Number of constituent genomes:{' '}
+          <strong>{result.number_of_genomes}</strong>
         </p>
       </div>
 
@@ -195,7 +181,7 @@ function GeneDistribution({ organism, windowSize }) {
           Gene distribution — window size {windowSize}
         </h4>
 
-        <ResponsiveContainer width="100%" height={300}>
+        <ResponsiveContainer width="100%" height={240}>
           <BarChart
             data={bins}
             margin={{ top: 10, right: 20, bottom: 16, left: 24 }}

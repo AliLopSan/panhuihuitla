@@ -1,24 +1,32 @@
 import tomllib
 from pathlib import Path
 
-from analysis_outputs import (
-    write_distributions_json,
-    write_summary_csv,
-)
-from panhuihuitla.analysis.experiment import (
-    analyze_mst_peeling_results,
-)
+from analysis_outputs import write_distributions_json, write_summary_csv
+from panhuihuitla.analysis.experiment import analyze_mst_peeling_results
 
 EXPERIMENT_DIR = Path(__file__).resolve().parent.parent
 CONFIG_PATH = EXPERIMENT_DIR / "configs" / "experiment.toml"
 
 
 def load_config(config_path: Path) -> dict:
+    """Load the experiment configuration from a TOML file.
+
+    Args:
+        config_path: Path to the TOML configuration file.
+
+    Returns:
+        Parsed configuration as a dictionary.
+
+    Raises:
+        FileNotFoundError: If the configuration file does not exist.
+        tomllib.TOMLDecodeError: If the file contains invalid TOML.
+    """
     with config_path.open("rb") as config_file:
         return tomllib.load(config_file)
 
 
 def main():
+    """Run MST peeling along all adjacencies results."""
     config = load_config(CONFIG_PATH)
 
     repository_root = EXPERIMENT_DIR.parents[1]

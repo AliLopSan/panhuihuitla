@@ -6,14 +6,13 @@ import { normalizeNodeName } from '../data/organismFiles';
 
 function ExperimentOverview({
   organism,
+  experiment,
   selectedWindowSize,
   onSelectWindowSize,
 }) {
-  console.log('[ExperimentOverview] Rendering for:', organism);
   const [summaryData, setSummaryData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-  
 
   useEffect(() => {
     async function loadSummary() {
@@ -22,11 +21,11 @@ function ExperimentOverview({
         setError(null);
 
         const response = await fetch(
-          `${import.meta.env.BASE_URL}/data/experiment-03/summary.csv`
+          `${import.meta.env.BASE_URL}/data/${experiment}/summary.csv`
         );
 
         if (!response.ok) {
-          throw new Error('Could not load summary.csv');
+          throw new Error(`Could not load ${experiment}/summary.csv`);
         }
 
         const csvText = await response.text();
@@ -50,7 +49,7 @@ function ExperimentOverview({
     }
 
     loadSummary();
-  }, []);
+  }, [experiment]);
 
   if (isLoading) {
     return <p>Loading experiment overview...</p>;

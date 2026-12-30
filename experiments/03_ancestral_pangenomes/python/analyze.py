@@ -1,24 +1,21 @@
 import tomllib
 from pathlib import Path
 
-from analysis_outputs import (
-    write_distributions_json,
-    write_summary_csv,
-)
-from panhuihuitla.analysis.experiment import (
-    analyze_mst_peeling_results,
-)
+from analysis_outputs import write_distributions_json, write_summary_csv
+from panhuihuitla.analysis.experiment import analyze_mst_peeling_results
 
 EXPERIMENT_DIR = Path(__file__).resolve().parent.parent
 CONFIG_PATH = EXPERIMENT_DIR / "configs" / "experiment.toml"
 
 
 def load_config(config_path: Path) -> dict:
+    """Load the experiment configuration from a TOML file."""
     with config_path.open("rb") as config_file:
         return tomllib.load(config_file)
 
 
 def main():
+    """Extract main peeling results for dashboard."""
     config = load_config(CONFIG_PATH)
 
     repository_root = EXPERIMENT_DIR.parents[1]

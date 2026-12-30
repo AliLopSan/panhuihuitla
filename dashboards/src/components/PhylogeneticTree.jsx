@@ -139,8 +139,8 @@ function PhylogeneticTree({ onSelectNode }) {
           container: '#phylogenetic-tree-container',
 
           // Tree dimensions.
-          width: 1200,
-          height: 850,
+          width: 400,
+          height: 400,
 
           scaling: false,
           'left-right-spacing': 'fit-to-size',
@@ -356,7 +356,7 @@ function PhylogeneticTree({ onSelectNode }) {
   return (
     <section>
       <p>
-        <strong>Status:</strong> {status}
+        <strong>Click on any node you want to select:</strong>
       </p>
 
       {error && (

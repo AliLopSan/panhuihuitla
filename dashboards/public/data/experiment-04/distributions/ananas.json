@@ -1,0 +1,114 @@
+{
+    "organism": "ananas",
+    "results": [
+        {
+            "window_size": 2,
+            "number_of_genomes": 3,
+            "pangenome_size": 4765,
+            "core_size": 257,
+            "shell_size": 4508,
+            "genes_per_genome": [
+                2736,
+                2534,
+                1557
+            ]
+        },
+        {
+            "window_size": 3,
+            "number_of_genomes": 6,
+            "pangenome_size": 5023,
+            "core_size": 56,
+            "shell_size": 4967,
+            "genes_per_genome": [
+                2833,
+                2555,
+                1643,
+                2262,
+                2695,
+                1853
+            ]
+        },
+        {
+            "window_size": 4,
+            "number_of_genomes": 8,
+            "pangenome_size": 5030,
+            "core_size": 57,
+            "shell_size": 4973,
+            "genes_per_genome": [
+                2426,
+                2244,
+                1927,
+                2963,
+                2882,
+                2750,
+                1983,
+                2440
+            ]
+        },
+        {
+            "window_size": 5,
+            "number_of_genomes": 10,
+            "pangenome_size": 5036,
+            "core_size": 45,
+            "shell_size": 4991,
+            "genes_per_genome": [
+                2062,
+                1967,
+                1835,
+                2193,
+                3091,
+                3174,
+                3166,
+                3333,
+                2522,
+                2664
+            ]
+        },
+        {
+            "window_size": 6,
+            "number_of_genomes": 13,
+            "pangenome_size": 5036,
+            "core_size": 32,
+            "shell_size": 5004,
+            "genes_per_genome": [
+                1782,
+                1757,
+                1586,
+                2002,
+                2334,
+                3181,
+                3485,
+                3111,
+                3068,
+                3221,
+                2420,
+                2642,
+                2565
+            ]
+        },
+        {
+            "window_size": 7,
+            "number_of_genomes": 15,
+            "pangenome_size": 5036,
+            "core_size": 22,
+            "shell_size": 5014,
+            "genes_per_genome": [
+                1618,
+                1543,
+                1720,
+                2007,
+                2246,
+                2786,
+                3239,
+                3170,
+                3153,
+                3030,
+                3209,
+                2928,
+                2687,
+                2791,
+                2379
+            ]
+        }
+    ]
+}

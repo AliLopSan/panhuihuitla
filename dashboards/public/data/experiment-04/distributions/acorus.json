@@ -1,0 +1,106 @@
+{
+    "organism": "acorus",
+    "results": [
+        {
+            "window_size": 2,
+            "number_of_genomes": 2,
+            "pangenome_size": 5508,
+            "core_size": 949,
+            "shell_size": 4559,
+            "genes_per_genome": [
+                3236,
+                3221
+            ]
+        },
+        {
+            "window_size": 3,
+            "number_of_genomes": 4,
+            "pangenome_size": 5635,
+            "core_size": 361,
+            "shell_size": 5274,
+            "genes_per_genome": [
+                3263,
+                2988,
+                4322,
+                4607
+            ]
+        },
+        {
+            "window_size": 4,
+            "number_of_genomes": 7,
+            "pangenome_size": 5636,
+            "core_size": 132,
+            "shell_size": 5504,
+            "genes_per_genome": [
+                2730,
+                2552,
+                2362,
+                4398,
+                4792,
+                4672,
+                1644
+            ]
+        },
+        {
+            "window_size": 5,
+            "number_of_genomes": 9,
+            "pangenome_size": 5636,
+            "core_size": 76,
+            "shell_size": 5560,
+            "genes_per_genome": [
+                2412,
+                2174,
+                3238,
+                4244,
+                4450,
+                4426,
+                3345,
+                2669,
+                1914
+            ]
+        },
+        {
+            "window_size": 6,
+            "number_of_genomes": 12,
+            "pangenome_size": 5636,
+            "core_size": 39,
+            "shell_size": 5597,
+            "genes_per_genome": [
+                1999,
+                1971,
+                2154,
+                3706,
+                4470,
+                4560,
+                4389,
+                4336,
+                2697,
+                2580,
+                1903,
+                2114
+            ]
+        },
+        {
+            "window_size": 7,
+            "number_of_genomes": 13,
+            "pangenome_size": 5636,
+            "core_size": 71,
+            "shell_size": 5565,
+            "genes_per_genome": [
+                1758,
+                1771,
+                1903,
+                2547,
+                3833,
+                4570,
+                4820,
+                4774,
+                4766,
+                4895,
+                3275,
+                3035,
+                2228
+            ]
+        }
+    ]
+}

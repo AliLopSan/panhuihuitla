@@ -1,0 +1,101 @@
+{
+    "organism": "chloranthus",
+    "results": [
+        {
+            "window_size": 2,
+            "number_of_genomes": 2,
+            "pangenome_size": 5557,
+            "core_size": 577,
+            "shell_size": 4980,
+            "genes_per_genome": [
+                3023,
+                3111
+            ]
+        },
+        {
+            "window_size": 3,
+            "number_of_genomes": 4,
+            "pangenome_size": 5681,
+            "core_size": 229,
+            "shell_size": 5452,
+            "genes_per_genome": [
+                3416,
+                3087,
+                4032,
+                4129
+            ]
+        },
+        {
+            "window_size": 4,
+            "number_of_genomes": 6,
+            "pangenome_size": 5677,
+            "core_size": 123,
+            "shell_size": 5554,
+            "genes_per_genome": [
+                2986,
+                2791,
+                3733,
+                4020,
+                3527,
+                2521
+            ]
+        },
+        {
+            "window_size": 5,
+            "number_of_genomes": 8,
+            "pangenome_size": 5686,
+            "core_size": 109,
+            "shell_size": 5577,
+            "genes_per_genome": [
+                2482,
+                2448,
+                1935,
+                3535,
+                4736,
+                4927,
+                4591,
+                3519
+            ]
+        },
+        {
+            "window_size": 6,
+            "number_of_genomes": 10,
+            "pangenome_size": 5686,
+            "core_size": 59,
+            "shell_size": 5627,
+            "genes_per_genome": [
+                2190,
+                2109,
+                1862,
+                2716,
+                3684,
+                4488,
+                4460,
+                4530,
+                4027,
+                3507
+            ]
+        },
+        {
+            "window_size": 7,
+            "number_of_genomes": 12,
+            "pangenome_size": 5685,
+            "core_size": 39,
+            "shell_size": 5646,
+            "genes_per_genome": [
+                1946,
+                1927,
+                1865,
+                2553,
+                3376,
+                3866,
+                4317,
+                4434,
+                4604,
+                4171,
+                3726,
+                3060
+            ]
+        }
+    ]
+}

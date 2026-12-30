@@ -1,0 +1,139 @@
+{
+    "organism": "dioscorea",
+    "results": [
+        {
+            "window_size": 2,
+            "number_of_genomes": 4,
+            "pangenome_size": 5795,
+            "core_size": 32,
+            "shell_size": 5763,
+            "genes_per_genome": [
+                3194,
+                3004,
+                635,
+                1957
+            ]
+        },
+        {
+            "window_size": 3,
+            "number_of_genomes": 9,
+            "pangenome_size": 5821,
+            "core_size": 3,
+            "shell_size": 5818,
+            "genes_per_genome": [
+                3272,
+                2995,
+                1089,
+                367,
+                557,
+                1423,
+                2410,
+                3567,
+                3689
+            ]
+        },
+        {
+            "window_size": 4,
+            "number_of_genomes": 12,
+            "pangenome_size": 5821,
+            "core_size": 1,
+            "shell_size": 5820,
+            "genes_per_genome": [
+                2852,
+                2611,
+                1555,
+                548,
+                379,
+                649,
+                1464,
+                2189,
+                2892,
+                4113,
+                4502,
+                4138
+            ]
+        },
+        {
+            "window_size": 5,
+            "number_of_genomes": 15,
+            "pangenome_size": 5821,
+            "core_size": 3,
+            "shell_size": 5818,
+            "genes_per_genome": [
+                2452,
+                2225,
+                1707,
+                955,
+                426,
+                811,
+                1367,
+                1827,
+                2408,
+                4068,
+                4647,
+                4502,
+                4277,
+                2087,
+                2261
+            ]
+        },
+        {
+            "window_size": 6,
+            "number_of_genomes": 18,
+            "pangenome_size": 5821,
+            "core_size": 6,
+            "shell_size": 5815,
+            "genes_per_genome": [
+                2167,
+                2010,
+                1668,
+                1079,
+                636,
+                846,
+                1250,
+                1641,
+                2087,
+                2776,
+                3819,
+                4327,
+                4315,
+                4089,
+                3683,
+                2781,
+                2407,
+                2419
+            ]
+        },
+        {
+            "window_size": 7,
+            "number_of_genomes": 22,
+            "pangenome_size": 5821,
+            "core_size": 3,
+            "shell_size": 5818,
+            "genes_per_genome": [
+                1936,
+                1767,
+                1557,
+                1124,
+                793,
+                506,
+                787,
+                1159,
+                1555,
+                1793,
+                2149,
+                2851,
+                3860,
+                4456,
+                4476,
+                4289,
+                3960,
+                3544,
+                2383,
+                2332,
+                2562,
+                2497
+            ]
+        }
+    ]
+}
