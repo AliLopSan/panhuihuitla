@@ -72,6 +72,39 @@ def read_unimog_file(path: str | Path) -> UnimogPangenome:
     current_header = None
     current_content = []
 
+    def _parse_genome_content(
+        content: str,
+        genome_id: str,
+    ) -> UnimogGenome:
+        """Extract distinct gene IDs and path lengths from one genome record."""
+        gene_ids = set()
+        path_lengths = []
+
+        paths = content.split("|")
+
+        if paths and not paths[-1].strip():
+            paths.pop()
+
+        for path in paths:
+            entries = path.split()
+
+            if not entries:
+                raise UnimogFormatError("Encountered an empty path in a genome record.")
+
+            try:
+                genes = [int(entry) for entry in entries]
+            except ValueError as error:
+                raise UnimogFormatError(f"Invalid gene identifier in path: {path!r}") from error
+
+            gene_ids.update(abs(gene) for gene in genes)
+            path_lengths.append(len(genes))
+
+        return UnimogGenome(
+            genome_id=genome_id,
+            gene_ids=gene_ids,
+            path_lengths=tuple(path_lengths),
+        )
+
     def finish_record():
         nonlocal current_header, current_content
 
@@ -96,7 +129,7 @@ def read_unimog_file(path: str | Path) -> UnimogPangenome:
         content = " ".join(current_content)
 
         try:
-            genome = _parse_genome_content(content)
+            genome = _parse_genome_content(content, current_header)
         except UnimogFormatError as error:
             raise UnimogFormatError(
                 f"Error parsing file '{path}', genome record '{current_header}': {error}"

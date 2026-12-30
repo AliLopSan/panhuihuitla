@@ -5,6 +5,7 @@ from dataclasses import dataclass
 class UnimogGenome:
     """A simple dataclass for genomes."""
 
+    genome_id: str
     gene_ids: set[int]
     path_lengths: tuple[int, ...]
 

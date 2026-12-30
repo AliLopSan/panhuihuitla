@@ -1,0 +1,28 @@
+[experiment]
+name = "filtering_distances"
+description = "Filter small genomes from peeled pangenomes and distance computation."
+
+# Input dataset
+[inputs]
+directory = "experiments/03_ancestral_pangenomes/results/mst_peeling"
+
+# Generalized adjacency parameters
+[adjacency]
+window_sizes = [2, 3, 4, 5, 6, 7]
+
+# Filtering configs
+[filtering]
+quantile = "q2"
+comparison = "greater_than"
+
+# Output locations
+[output]
+directory = "experiments/04_filtering_distances/results/filtered_adjacencies"
+
+# Analysis outputs
+[analysis]
+directory = "experiments/04_filtering_distances/analysis"
+
+# UNIMOG matrices
+[unimog]
+directory = "experiments/04_filtering_distances/results/distances"

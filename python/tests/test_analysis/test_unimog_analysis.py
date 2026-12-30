@@ -4,6 +4,7 @@ from panhuihuitla.analysis import analyze_pangenome
 from panhuihuitla.analysis.unimog import analyze_unimog_file
 from panhuihuitla.io import UnimogGenome
 from panhuihuitla.io import UnimogPangenome
+from panhuihuitla.io.reader import read_unimog_file
 
 
 def test_analyze_pangenome():
@@ -13,14 +14,17 @@ def test_analyze_pangenome():
         window_size=2,
         genomes=(
             UnimogGenome(
+                genome_id="test_organisms_window_2_0",
                 gene_ids={1, 2, 3, 4},
                 path_lengths=(2, 2),
             ),
             UnimogGenome(
+                genome_id="test_organism_window_2_1",
                 gene_ids={2, 3, 4, 5},
                 path_lengths=(3, 1),
             ),
             UnimogGenome(
+                genome_id="test_organism_window_2_2",
                 gene_ids={2, 3, 6},
                 path_lengths=(2, 1),
             ),
@@ -50,10 +54,12 @@ def test_analyze_pangenome_with_empty_core():
         window_size=2,
         genomes=(
             UnimogGenome(
+                genome_id="test_organism_window_2_0",
                 gene_ids={1, 2},
                 path_lengths=(2,),
             ),
             UnimogGenome(
+                genome_id="test_organism_window_2_1",
                 gene_ids={3, 4},
                 path_lengths=(2,),
             ),
@@ -98,4 +104,10 @@ def test_analyze_unimog_file(tmp_path):
     assert result.statistics.path_lengths_per_genome == (
         (2, 2),
         (2, 2),
+    )
+    pangenome = read_unimog_file(unimog_file)
+
+    assert tuple(genome.genome_id for genome in pangenome.genomes) == (
+        "organism_window_2_0",
+        "organism_window_2_1",
     )

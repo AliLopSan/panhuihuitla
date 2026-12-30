@@ -11,7 +11,6 @@ def write_summary_csv(
     output_path: Path,
 ) -> None:
     """Write scalar pangenome statistics to a CSV file."""
-
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     fieldnames = [
@@ -48,7 +47,6 @@ def write_distributions_json(
     experiment_metadata: dict,
 ) -> None:
     """Write detailed pangenome distributions to a JSON file."""
-
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     data = {
